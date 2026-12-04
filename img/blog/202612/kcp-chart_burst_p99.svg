@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff;">
+<rect width="920" height="440" fill="#ffffff"/>
+<text x="78" y="28" font-size="18" font-weight="700" fill="#1a1a1a">16KB Frame Completion Time (P99): KCP vs KCP-Go Across Impaired Networks</text>
+<text x="78" y="48" font-size="12" fill="#666666">Lower is better (ms, RTT 60ms). TCP-CUBIC omitted as off-scale (10%: 10,048ms; 20%: 20,030ms; GE: 11,628ms).</text>
+<line x1="78" y1="348.0" x2="890" y2="348.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="352.0" font-size="11" fill="#555" text-anchor="end">0</text>
+<line x1="78" y1="292.0" x2="890" y2="292.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="296.0" font-size="11" fill="#555" text-anchor="end">160</text>
+<line x1="78" y1="236.0" x2="890" y2="236.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="240.0" font-size="11" fill="#555" text-anchor="end">320</text>
+<line x1="78" y1="180.0" x2="890" y2="180.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="184.0" font-size="11" fill="#555" text-anchor="end">480</text>
+<line x1="78" y1="124.0" x2="890" y2="124.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="128.0" font-size="11" fill="#555" text-anchor="end">640</text>
+<line x1="78" y1="68.0" x2="890" y2="68.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="72.0" font-size="11" fill="#555" text-anchor="end">800</text>
+<line x1="78" y1="68" x2="78" y2="348" stroke="#999" stroke-width="1.2"/>
+<line x1="78" y1="348" x2="890" y2="348" stroke="#999" stroke-width="1.2"/>
+<text x="20" y="208.0" font-size="12" fill="#444" text-anchor="middle" transform="rotate(-90 20 208.0)">FCT P99 (ms)</text>
+<text x="179.5" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">10% Rand Loss</text>
+<rect x="107.4" y="158.7" width="34.5" height="189.3" fill="#4e79a7" rx="2"/>
+<text x="124.7" y="154.7" font-size="9.5" fill="#333" text-anchor="middle">541</text>
+<rect x="144.0" y="218.0" width="34.5" height="130.0" fill="#59a14f" rx="2"/>
+<text x="161.2" y="214.0" font-size="9.5" fill="#333" text-anchor="middle">371</text>
+<rect x="180.5" y="259.0" width="34.5" height="89.0" fill="#f28e2b" rx="2"/>
+<text x="197.8" y="255.0" font-size="9.5" fill="#333" text-anchor="middle">254</text>
+<rect x="217.0" y="236.3" width="34.5" height="111.7" fill="#e15759" rx="2"/>
+<text x="234.3" y="232.3" font-size="9.5" fill="#333" text-anchor="middle">319</text>
+<text x="382.5" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">20% Rand Loss</text>
+<rect x="310.4" y="187.0" width="34.5" height="161.0" fill="#4e79a7" rx="2"/>
+<text x="327.7" y="183.0" font-size="9.5" fill="#333" text-anchor="middle">460</text>
+<rect x="347.0" y="134.3" width="34.5" height="213.7" fill="#59a14f" rx="2"/>
+<text x="364.2" y="130.3" font-size="9.5" fill="#333" text-anchor="middle">610</text>
+<rect x="383.5" y="199.3" width="34.5" height="148.7" fill="#f28e2b" rx="2"/>
+<text x="400.8" y="195.3" font-size="9.5" fill="#333" text-anchor="middle">425</text>
+<rect x="420.0" y="233.5" width="34.5" height="114.5" fill="#e15759" rx="2"/>
+<text x="437.3" y="229.5" font-size="9.5" fill="#333" text-anchor="middle">327</text>
+<text x="585.5" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">Burst Loss (GE)</text>
+<rect x="513.4" y="239.1" width="34.5" height="108.9" fill="#4e79a7" rx="2"/>
+<text x="530.7" y="235.1" font-size="9.5" fill="#333" text-anchor="middle">311</text>
+<rect x="550.0" y="256.7" width="34.5" height="91.3" fill="#59a14f" rx="2"/>
+<text x="567.2" y="252.7" font-size="9.5" fill="#333" text-anchor="middle">261</text>
+<rect x="586.5" y="279.3" width="34.5" height="68.7" fill="#f28e2b" rx="2"/>
+<text x="603.8" y="275.3" font-size="9.5" fill="#333" text-anchor="middle">196</text>
+<rect x="623.0" y="296.2" width="34.5" height="51.8" fill="#e15759" rx="2"/>
+<text x="640.3" y="292.2" font-size="9.5" fill="#333" text-anchor="middle">148</text>
+<text x="788.5" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">Jitter+Reorder</text>
+<rect x="716.4" y="308.4" width="34.5" height="39.6" fill="#4e79a7" rx="2"/>
+<text x="733.7" y="304.4" font-size="9.5" fill="#333" text-anchor="middle">113</text>
+<rect x="753.0" y="313.6" width="34.5" height="34.4" fill="#59a14f" rx="2"/>
+<text x="770.2" y="309.6" font-size="9.5" fill="#333" text-anchor="middle">98.2</text>
+<rect x="789.5" y="311.6" width="34.5" height="36.4" fill="#f28e2b" rx="2"/>
+<text x="806.8" y="307.6" font-size="9.5" fill="#333" text-anchor="middle">104</text>
+<rect x="826.0" y="315.9" width="34.5" height="32.1" fill="#e15759" rx="2"/>
+<text x="843.3" y="311.9" font-size="9.5" fill="#333" text-anchor="middle">91.7</text>
+<rect x="78" y="398" width="12" height="12" fill="#4e79a7" rx="2"/>
+<text x="94" y="408" font-size="11.5" fill="#333">c-kcp-base</text>
+<rect x="193" y="398" width="12" height="12" fill="#59a14f" rx="2"/>
+<text x="209" y="408" font-size="11.5" fill="#333">c-kcp-clocked</text>
+<rect x="318" y="398" width="12" height="12" fill="#f28e2b" rx="2"/>
+<text x="334" y="408" font-size="11.5" fill="#333">go-kcp-raw</text>
+<rect x="433" y="398" width="12" height="12" fill="#e15759" rx="2"/>
+<text x="449" y="408" font-size="11.5" fill="#333">go-kcp-fec10_3</text>
+</svg>

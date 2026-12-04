@@ -1,0 +1,1196 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>lyyyuna 的小花园: 原版 KCP 与 kcp-go 对比实测</title>
+    
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  table {
+      border-collapse: collapse;
+      width: 100%;
+  }
+  th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+  }
+  th {
+      background-color: #f2f2f2;
+  }
+  
+  .icp {
+    margin: 10px 0;
+    width: 100%;
+    height: 36px;
+    white-space: pre;
+    text-align: center;
+    color: gray;
+    z-index: 1000;
+  }
+  body {
+    padding: 0;
+    margin: 0;
+    font-size: 112.5%;
+    font-family: serif;
+  }
+  @media print {
+    img {page-break-inside: avoid;}
+    div.nosplit {page-break-inside: avoid;}
+  }
+  img {
+    width: 100%;
+  }
+  img.center {
+    display: block;
+    margin: 0 auto;
+  }
+  img.resizable {
+    max-width: 100%;
+    height: auto;
+  }
+  p code, li code {
+    font-size: 14px;
+    word-wrap: break-word;
+    padding: 2px 4px;
+    border-radius: 4px;
+    margin: 0 2px;
+    color: #1e6bb8;
+    background-color: rgba(27,31,35,.05);
+    font-family: Operator Mono, Consolas, Monaco, Menlo, monospace;
+    word-break: break-all;
+  }
+  strong {
+    font-weight: bold;
+    color: darkred;
+  }
+  .pad {
+    padding-top: 1em;
+    padding-bottom: 1em;
+  }
+  a.anchor, a.back, a.footnote {
+    color: black !important;
+    text-decoration: none !important;
+  }
+  a.back {
+    font-size: 50%;
+  }
+  @media print {
+    a.back {display: none;}
+  }
+  .header {
+    height: 1.25em;
+    background-color: #dff;
+    margin: 0;
+    padding: 0.1em 0.1em 0.2em;
+    border-top: 1px solid black;
+    border-bottom: 1px solid #8ff;
+  }
+  .header h3 {
+    margin: 0;
+    padding: 0 2em;
+    display: inline-block;
+    padding-right: 2em;
+    font-style: italic;
+    font-size: 90%;
+  }
+  .rss {
+    float: right;
+    padding-top: 0.2em;
+    padding-right: 2em;
+    display: none;
+  }
+  .toc {
+    margin-top: 2em;
+  }
+  .toc-title {
+    font-family: cursive, serif;
+    font-style: italic;
+    font-size: 300%;
+    line-height: 83%;
+  }
+  .toc-subtitle {
+    display: block;
+    margin-bottom: 1em;
+    font-size: 83%;
+  }
+  @media only screen and (max-width: 550px) { .toc-subtitle { display: none; } }
+  .header h3 a {
+    color: black;
+  }
+  .header h4 {
+    margin: 0;
+    padding: 0;
+    display: inline-block;
+    font-weight: normal;
+    font-size: 83%;
+  }
+  @media only screen and (max-width: 550px) { .header h4 { display: none; } }
+  .main {
+    padding: 0 2em;
+  }
+  @media only screen and (max-width: 479px) { .article { font-size: 120%; } }
+  .article h1 {
+    text-align: center;
+    font-size: 200%;
+  }
+  .copyright {
+    font-size: 83%;
+  }
+  .subtitle {
+      font-size: 65%;
+  }
+  .normal {
+    text-align: center;
+    font-size: medium;
+    font-weight: normal;
+  }
+  .when {
+    text-align: center;
+    font-size: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .when p {
+    margin: 0;
+    padding: 0;
+  }
+  .article h2 {
+    font-size: 125%;
+    padding-top: 0.25em;
+  }
+  .article h3 {
+    font-size: 100%;
+  }
+  .footer {
+    margin-top: 10px;
+    font-size: 83%;
+    font-family: sans-serif;
+  }
+  .comments {
+    margin-top: 2em;
+    background-color: #ffe;
+    border-top: 1px solid #aa4;
+    border-left: 1px solid #aa4;
+    border-right: 1px solid #aa4;
+  }
+  .comments-header {
+    padding: 0 5px 0 5px;
+  }
+  .comments-header p {
+    padding: 0;
+    margin: 3px 0 0 0;
+  }
+  .comments-body {
+    padding: 5px 5px 5px 5px;
+  }
+  #plus-comments {
+    border-bottom: 1px dotted #ccc;
+  }
+  .plus-comment {
+    width: 100%;
+    font-size: 14px;
+    border-top: 1px dotted #ccc;
+  }
+  .me {
+    background-color: #eec;
+  }
+  .plus-comment ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: 100%;
+    display: inline-block;
+  }
+  .comment-when {
+    color:#999;
+    width:auto;
+    padding:0 5px;
+  }
+  .old {
+    font-size: 83%;
+  }
+  .plus-comment ul li {
+    display: inline-block;
+    vertical-align: top;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding: 0;
+  }
+  .plus-icon {
+    width: 45px;
+  }
+  .plus-img {
+    float: left;
+    margin: 4px 4px 4px 4px;
+    width: 32px;
+    height: 32px;
+  }
+  .plus-comment p {
+    margin: 0;
+    padding: 0;
+  }
+  .plus-clear {
+    clear: left;
+  }
+  .toc-when {
+    font-size: 83%;
+    color: #999;
+  }
+  .toc {
+    list-style: none;
+  }
+  .toc li {
+    margin-bottom: 0.5em;
+  }
+  .toc-head {
+    margin-bottom: 1em !important;
+    font-size: 117%;
+  }
+  .toc-summary {
+    margin-left: 2em;
+  }
+  .post-summary {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    margin: 0.5em 0 1.5em;
+  }
+  .favorite {
+    font-weight: bold;
+  }
+  .article p, .article ol {
+    line-height: 144%;
+  }
+  sup, sub {
+    vertical-align: baseline;
+    position: relative;
+    font-size: 83%;
+  }
+  sup {
+    bottom: 1ex;
+  }
+  sub {
+    top: 0.8ex;
+  }
+
+  .main {
+    position: relative;
+    margin: 0 auto;
+    padding: 0;
+    width: 900px;
+  }
+  @media only screen and (min-width: 768px) and (max-width: 959px) { .main { width: 708px; } }
+  @media only screen and (min-width: 640px) and (max-width: 767px) { .main { width: 580px; } }
+  @media only screen and (min-width: 480px) and (max-width: 639px) { .main { width: 420px; } }
+  @media only screen and (max-width: 479px) { .main { width: 90%; } }
+
+  .pager {display: flex;margin-bottom: 20px}
+  .pager:last-of-type {margin-top: 50px;}
+
+  .pager span, .pager   a {flex: 50%;line-height:50px;}
+  .pager a {color: var(--pager-fg); padding: 0 10px; border-radius: 4px; border: 1px solid #ccc; text-decoration: none; }
+  .pager a:hover{background: var(--pager-hover); border-color: #bbb;}
+  .pager .prev {margin-right: 10px;}
+  .pager a.prev:not(:empty):before{content: '« '}
+  .pager a.next:not(:empty):after{content: ' »'}
+  .pager .next {text-align: right;margin-left: 10px}
+
+</style>
+<link rel="stylesheet" href="/libs/highlight/styles/a11y-dark.min.css">
+<script src="/libs/highlight/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</head>
+<body>
+    
+<div class="header">
+  <h3><a href="/">lyyyuna 的小花园</a></h3>
+  <h4>动静中之动,
+    by <a href="https://www.lyyyuna.com/about/" rel="author">lyyyuna</a> </h4>
+  <a class="rss" href="https://www.lyyyuna.com/feed.atom">RSS</a>
+</div>
+
+<div class="main">
+  <div class="article">
+    <h1>原版 KCP 与 kcp-go 对比实测
+    
+    
+    </h1>
+    <div class="normal">
+      <div class="when">
+
+          发表于 2026-12
+
+      </div>
+    </div>
+    <div class="post-summary">从源码差异和三容器弱网实验出发，对比原版 KCP、kcp-go 与 TCP 的吞吐、延迟、FEC、拥塞公平性及高并发开销。</div>
+    <h2>前言</h2>
+<p>聊起可靠 UDP，很多人都会提到 KCP。实际落地时，大家最常碰到的其实是两个仓库：skywind3000 的原版 C 实现 <code>kcp</code>，以及 Go 生态里用得最多的 <code>xtaci/kcp-go</code>。</p>
+<p>过去我一直把 <code>kcp-go</code> 当成原版 C 的 Go 移植版，顺带包了加密和 FEC。最近把两份最新代码（<code>skywind3000/kcp</code> 的 <code>b1a7a21</code> 和 <code>xtaci/kcp-go/v5</code> 的 <code>1685f92</code>）都拉下来仔细读了一遍，发现它们在核心状态机上早就分道扬镳了。</p>
+<p>光看代码还不够，我更关心几个具体问题：不开 FEC 时，<code>kcp-go</code> 真的比原版 C 快吗？开了 FEC 之后，在随机丢包、突发丢包和真实带宽拥塞下分别表现如何？断网几秒恢复时，两者的 RTO 退避差多少？放到几百个并发连接上，C 和 Go 的 CPU、内存账本又长什么样？</p>
+<p>于是我用 C 和 Go 各自写了一套应用层协议完全一致的压测程序，在本机用三个 Docker 容器加 Linux <code>tc</code> 搭了一套弱网实验台，顺手拉上 Linux 原生 TCP CUBIC 做参照，把这些场景老老实实测了一轮。</p>
+<h2>两个版本到底差在哪</h2>
+<p>先看定位。原版 <code>kcp</code> 只有 <code>ikcp.h</code> 和 <code>ikcp.c</code> 两个核心文件，不到 1900 行，是一个纯 ARQ 状态机——没有 socket，没有锁，没有时钟，一切收发靠外部回调和事件循环驱动。<code>kcp-go</code> 则是一整套约 1.5 万行的可靠传输库，向外暴露标准的 <code>net.Conn</code> 和 <code>net.Listener</code>，下面依次串着会话管理、KCP 状态机、Reed-Solomon FEC、封包级加密和平台相关的批量 UDP I/O（Linux 下是 <code>recvmmsg</code> / <code>sendmmsg</code>）。</p>
+<p>如果把外围的加密和 FEC 全部拿掉，只对比 <code>ikcp.c</code> 和 <code>kcp.go</code> 两个纯状态机，依然有几处很实在的差异。</p>
+<h3>数据结构和内存</h3>
+<p>原版 C 的四个队列（<code>snd_queue</code>、<code>rcv_queue</code>、<code>snd_buf</code>、<code>rcv_buf</code>）全部使用侵入式双向链表 <code>IQUEUEHEAD</code>。<code>ikcp_parse_ack</code> 收到单包 ACK 后直接摘除链表节点；<code>rcv_buf</code> 乱序插入是 $O(n)$ 遍历。</p>
+<p><code>kcp-go</code> 把 <code>snd_queue</code>、<code>rcv_queue</code> 和 <code>snd_buf</code> 换成了连续内存的泛型 <code>RingBuffer[segment]</code>，改善 <code>flush</code> 顺序扫描时的缓存局部性；乱序接收缓冲 <code>rcv_buf</code> 改成了最小堆加去重 map（<code>segmentHeap</code>），插入复杂度降到 $O(\log n)$。收到单包 ACK 时，它也不立刻把元素从 <code>snd_buf</code> 中间删掉，而是标记 <code>seg.acked = 1</code> 并提前把 payload 切片还给 <code>sync.Pool</code>，等 <code>parse_una</code> 滑动窗口时再一起出队，避免环形缓冲移位。</p>
+<h3>刷新时钟与 Packet Clocking</h3>
+<p>原版 C 默认靠外部周期调用 <code>ikcp_update</code> 驱动。<code>ikcp_input</code> 只负责解析收包和更新状态，不发包；新进来的数据或快重传要等到下一个 <code>interval</code> 才会被 <code>ikcp_flush</code> 送出去。</p>
+<p><code>kcp-go</code> 在 <code>Input()</code> 里加了事件驱动机制（文档里叫 Packet Clocking）：只要收到的包推进了发送窗口，或者触发了快重传，就立刻执行 <code>flush(IKCP_FLUSH_FULL)</code>；待发 ACK 攒满大约一个 MTU（<code>mtu / 24</code>）也会立刻 <code>flush(IKCP_FLUSH_ACKONLY)</code>。<code>Update()</code> 和 <code>Check()</code> 在源码里已经标记为 deprecated，会话改由全局共享的分片定时器 <code>SystemTimedSched</code> 调度。</p>
+<h3>Early Retransmit 和 RTO 退避</h3>
+<p><code>kcp-go</code> 独有一条早重传（Early Retransmit）逻辑：在 <code>flush()</code> 扫描发送缓冲时，如果某段 <code>fastack &gt; 0</code> 且本轮没有新段进入发送窗口（<code>newSegsCount == 0</code>），不等攒够 <code>fastresend</code> 次，直接重传。这主要针对发完最后几个包后丢尾包的场景。</p>
+<p>快重传的抑制方式也不一样。原版 C 触发快重传后把 <code>fastack</code> 清零，单个段最多允许触发 <code>fastlimit</code>（默认 5）次；<code>kcp-go</code> 触发快重传或早重传后直接把 <code>fastack</code> 设成 <code>0xFFFFFFFF</code>，在 RTO 超时重置之前不会再触发第二次快重传。</p>
+<p>超时后的 RTO 退避公式分歧更大：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">版本与模式</th>
+<th style="text-align:left">超时后 <code>segment.rto</code> 增长方式</th>
+<th style="text-align:left">特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">原版 C (<code>nodelay=0</code>)</td>
+<td style="text-align:left"><code>+= max(segment.rto, rx_rto)</code>（2x 指数退避）</td>
+<td style="text-align:left">保守，长断网后恢复慢</td>
+</tr>
+<tr>
+<td style="text-align:left">原版 C (<code>nodelay=1</code>)</td>
+<td style="text-align:left"><code>+= segment.rto / 2</code>（1.5x 指数退避）</td>
+<td style="text-align:left">折中</td>
+</tr>
+<tr>
+<td style="text-align:left">原版 C (<code>nodelay&gt;=2</code>)</td>
+<td style="text-align:left"><code>+= rx_rto / 2</code>（线性退避）</td>
+<td style="text-align:left">需要显式设为 2</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>kcp-go</code> (<code>nodelay=0</code>)</td>
+<td style="text-align:left"><code>+= rx_rto</code>（线性退避）</td>
+<td style="text-align:left">恢复快，探活包多</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>kcp-go</code> (<code>nodelay!=0</code>)</td>
+<td style="text-align:left"><code>+= rx_rto / 2</code>（更缓的线性退避）</td>
+<td style="text-align:left">激进，恢复最快</td>
+</tr>
+</tbody>
+</table>
+<h3>默认参数和近期演进</h3>
+<p>还有几个不起眼但很影响实测的默认常量差异：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">参数</th>
+<th style="text-align:left"><code>skywind3000/kcp</code></th>
+<th style="text-align:left"><code>xtaci/kcp-go</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">默认接收窗口 <code>IKCP_WND_RCV</code></td>
+<td style="text-align:left">128</td>
+<td style="text-align:left">32</td>
+</tr>
+<tr>
+<td style="text-align:left">零窗口探测初始间隔 <code>IKCP_PROBE_INIT</code></td>
+<td style="text-align:left">5000 ms</td>
+<td style="text-align:left">500 ms</td>
+</tr>
+<tr>
+<td style="text-align:left">单次 <code>Send</code> 最大分片数</td>
+<td style="text-align:left"><code>&lt; 128</code></td>
+<td style="text-align:left"><code>&lt;= 255</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>IKCP_WND_RCV</code> 默认 32 是个很容易踩的坑：高延迟高带宽链路上如果忘了手动调大 <code>kcp-go</code> 的窗口，吞吐会被直接卡死。</p>
+<p>另外值得一提的是，原版 C 最新主干新增了一套可插拔拥塞控制接口 <code>struct IKCPOPS</code> 和 <code>ikcp_setcc()</code>，思路类似 Linux 内核的 <code>tcp_congestion_ops</code>，暴露了 <code>on_ack</code>、<code>on_pkt_acked</code>、<code>on_rtt</code>、<code>on_timeout</code>、<code>on_app_limited</code>、<code>pacing_rate</code> 等钩子，方便外部接入 BBR 和 Pacing。<code>kcp-go</code> 目前仍只内置经典的 Reno 风格拥塞控制，这篇先只测内置能力，暂不引入自定义 <code>IKCPOPS</code> 算法。</p>
+<h2>为什么用三个容器来测</h2>
+<p>测试宿主机是一台 Intel NUC8，CPU 为 i5-8259U（4 核 8 线程），运行 Linux 6.8.0-149-generic 和 Docker 26.1.4。C 压测程序用 GCC 11.4 的 <code>-O2</code> 编译。下文每组数字来自一次测量，主要用来解释同一环境下的实现差异；换一套硬件、内核和参数，绝对值乃至部分排序都可能变化。</p>
+<p>网络协议测试很容易做歪。最常见的问题是把 <code>tc</code> 限速或丢包直接挂在客户端自己的网卡上。如果只是测延迟和随机丢包，这还能凑合；但一旦涉及带宽瓶颈和队列溢出，挂在发送端本地网卡的 <code>tbf</code> 队列满后会直接通过 <code>ENOBUFS</code> 给本机 socket 施加背压，这和真实公网里“包发出去后在中间路由器队列被悄悄丢掉”完全是两回事。</p>
+<p>所以我搭了三个串联容器：<code>kcp-client</code> ── <code>kcp-router</code> ── <code>kcp-server</code>，中间隔开两个独立桥接网段。</p>
+<pre class="mermaid">flowchart LR
+    C[&quot;kcp-client (10.10.1.10)\n2 CPU / 1GB RAM&quot;] &lt;--&gt;|&quot;kcp-net-a (10.10.1.0/24)&quot;| R[&quot;kcp-router (NET_ADMIN)\neth0: 10.10.1.254 (下行 tc)\neth1: 10.10.2.254 (上行 tc)&quot;]
+    R &lt;--&gt;|&quot;kcp-net-b (10.10.2.0/24)&quot;| S[&quot;kcp-server (10.10.2.10)\n2 CPU / 1GB RAM&quot;]
+</pre>
+<p>三个容器的分工很明确：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">容器</th>
+<th style="text-align:left">角色</th>
+<th style="text-align:left">IP 与网段</th>
+<th style="text-align:left">做的事情</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>kcp-client</code></td>
+<td style="text-align:left">压测客户端</td>
+<td style="text-align:left"><code>10.10.1.10/24</code>（仅接 <code>kcp-net-a</code>）</td>
+<td style="text-align:left">发起大流、Ping、16KB 帧和多连接并发，采集吞吐、RTT 分位数和断网间隔；静态路由指向 <code>10.10.1.254</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>kcp-router</code></td>
+<td style="text-align:left">虚拟路由器与损伤注入器</td>
+<td style="text-align:left"><code>eth0: 10.10.1.254</code><br><code>eth1: 10.10.2.254</code></td>
+<td style="text-align:left">开启 <code>ip_forward=1</code>，在 <code>eth1</code>（上行）和 <code>eth0</code>（下行）出方向挂 <code>tc netem/tbf</code>；用 <code>iptables FORWARD -j DROP</code> 制造断网；读取双网卡字节计数，直接统计真实线速流量</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>kcp-server</code></td>
+<td style="text-align:left">压测服务端</td>
+<td style="text-align:left"><code>10.10.2.10/24</code>（仅接 <code>kcp-net-b</code>）</td>
+<td style="text-align:left">接收大流并做 FNV-1a 校验、回包 Ping/Burst/OOB、记录 FEC 恢复和 SNMP 计数；静态路由指向 <code>10.10.2.254</code></td>
+</tr>
+</tbody>
+</table>
+<p>这样做还有两个附带好处：一是多流竞争时（比如 KCP 和 TCP 同跑 10Mbps 链路），两条流会在 <code>kcp-router</code> 同一个 64KB 队列里真正抢带宽；二是 <code>kcp-client</code> 和 <code>kcp-server</code> 各限死 2 CPU / 1GB 内存，可以直接读 cgroup 的 <code>cpu.stat</code> 和 <code>memory.current</code>，不受路由器开销干扰。</p>
+<p>三台容器的所有网卡都用 <code>ethtool -K ... gso off tso off gro off</code> 关掉了卸载，防止虚拟网卡把多个包拼成 64KB 巨帧，干扰 <code>tc</code> 的包级丢包和限速精度。</p>
+<h2>怎么控制变量</h2>
+<p>为了让对比落在实现本身，而不是参数差异上，测试做了几项约束：</p>
+<ul>
+<li>参数统一：除专项场景外，所有 KCP 组统一 <code>MTU=1400</code>、<code>sndwnd=256</code>、<code>rcvwnd=256</code>、<code>SO_RCVBUF/SO_SNDBUF=4 MiB</code>，默认跑常用的加速参数 <code>nodelay=1, interval=10, resend=2, nc=1</code>。TCP 对照组开启 <code>TCP_NODELAY=1</code>。</li>
+<li>把原版 C 拆成两组：<code>c-kcp-base</code> 按教科书方式只靠 <code>ikcp_check</code> / <code>ikcp_update</code> 定时刷新；<code>c-kcp-clocked</code> 在 <code>ikcp_input</code> 推进窗口或 <code>ikcp_send</code> 后主动 <code>ikcp_flush</code>。这样就能分清哪些差距来自“事件驱动”，哪些来自状态机本身。</li>
+<li>路由器侧计算线速放大倍数（Wire Amp）：定义为“路由器双网卡入向总字节 / 应用层有效字节”。同样传 10MB 数据，重传和 FEC 到底多花了多少流量，看这个比值最直观。</li>
+</ul>
+<p>压测流量分了四种形态：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">负载</th>
+<th style="text-align:left">做法</th>
+<th style="text-align:left">想观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Bulk（大流）</td>
+<td style="text-align:left">持续发送 16KB 分块（6–10 秒），末尾带 EOF 和 FNV-1a 校验</td>
+<td style="text-align:left">有效吞吐（Goodput）、带宽放大、CPU 占用</td>
+</tr>
+<tr>
+<td style="text-align:left">Ping（实时小包）</td>
+<td style="text-align:left">每 20ms 发送 256B 带单调时间戳的消息，流水线式 Echo 回传</td>
+<td style="text-align:left">类游戏操作/RPC 的平均、P50、P99 延迟</td>
+</tr>
+<tr>
+<td style="text-align:left">Burst（突发帧）</td>
+<td style="text-align:left">每 100ms 发送一个 16KB 帧，服务端收齐整帧后回 16B ACK</td>
+<td style="text-align:left">类视频帧/状态快照的整帧完成时间，专门看尾包恢复</td>
+</tr>
+<tr>
+<td style="text-align:left">Multi（多连接）</td>
+<td style="text-align:left">100 / 500 条独立会话并发跑 128B Echo（每 50ms 一次）</td>
+<td style="text-align:left">单机 QPS、高并发尾延迟、服务端 CPU 和内存</td>
+</tr>
+</tbody>
+</table>
+<h2>低延迟链路：定时刷新和事件驱动</h2>
+<p>先看无损基准（0ms，0% 丢包）和 4ms RTT / 200Mbps 链路。后者把 <code>interval</code> 设成 20ms，专门观察定时刷新带来的天花板。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">场景</th>
+<th style="text-align:left">实现</th>
+<th style="text-align:right">Bulk 吞吐 (Mbps)</th>
+<th style="text-align:right">Ping P50 / P99 (ms)</th>
+<th style="text-align:right">双端 CPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">无损基准 (0ms)</td>
+<td style="text-align:left"><code>c-kcp-base</code></td>
+<td style="text-align:right">176.10</td>
+<td style="text-align:right">19.8 / 21.0</td>
+<td style="text-align:right">67.1%</td>
+</tr>
+<tr>
+<td style="text-align:left">无损基准 (0ms)</td>
+<td style="text-align:left"><code>c-kcp-clocked</code></td>
+<td style="text-align:right">989.06</td>
+<td style="text-align:right">0.4 / 0.5</td>
+<td style="text-align:right">151.8%</td>
+</tr>
+<tr>
+<td style="text-align:left">无损基准 (0ms)</td>
+<td style="text-align:left"><code>go-kcp-raw</code></td>
+<td style="text-align:right">1008.38</td>
+<td style="text-align:right">0.6 / 0.7</td>
+<td style="text-align:right">330.5%</td>
+</tr>
+<tr>
+<td style="text-align:left">无损基准 (0ms)</td>
+<td style="text-align:left"><code>go-kcp-fec10_3</code></td>
+<td style="text-align:right">729.23</td>
+<td style="text-align:right">0.6 / 0.8</td>
+<td style="text-align:right">321.7%</td>
+</tr>
+<tr>
+<td style="text-align:left">无损基准 (0ms)</td>
+<td style="text-align:left"><code>go-kcp-fec10_3-gcm</code></td>
+<td style="text-align:right">615.77</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">319.1%</td>
+</tr>
+<tr>
+<td style="text-align:left">无损基准 (0ms)</td>
+<td style="text-align:left"><code>tcp-cubic</code></td>
+<td style="text-align:right">1233.62</td>
+<td style="text-align:right">0.4 / 0.5</td>
+<td style="text-align:right">159.4%</td>
+</tr>
+<tr>
+<td style="text-align:left">4ms / 200Mbps (<code>int=20ms</code>)</td>
+<td style="text-align:left"><code>c-kcp-base</code></td>
+<td style="text-align:right">69.70</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">32.7%</td>
+</tr>
+<tr>
+<td style="text-align:left">4ms / 200Mbps (<code>int=20ms</code>)</td>
+<td style="text-align:left"><code>c-kcp-clocked</code></td>
+<td style="text-align:right">190.66</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">56.0%</td>
+</tr>
+<tr>
+<td style="text-align:left">4ms / 200Mbps (<code>int=20ms</code>)</td>
+<td style="text-align:left"><code>go-kcp-raw</code></td>
+<td style="text-align:right">190.51</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">185.0%</td>
+</tr>
+<tr>
+<td style="text-align:left">4ms / 200Mbps (<code>int=20ms</code>)</td>
+<td style="text-align:left"><code>tcp-cubic</code></td>
+<td style="text-align:right">190.58</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">47.4%</td>
+</tr>
+</tbody>
+</table>
+<p>这组数据很直白。原版 C 如果严格按 <code>interval</code> 定时刷新，在 4ms 链路上会被 20ms 时钟死死卡在 69.7 Mbps，无损 Ping 的 P50 也会平白多出约 20ms（来回各等一次周期）。只要给原版 C 加上事件驱动 flush，它就能和 <code>go-kcp-raw</code>、TCP 一样直接跑满 200Mbps 线速，无损吞吐也从 176 Mbps 跳到 989 Mbps。</p>
+<p>另一个明显的差别在 CPU。同样跑 190 Mbps，<code>c-kcp-clocked</code> 双端合计消耗 56% CPU，<code>go-kcp-raw</code> 是 185%；跑到近千兆时，C 版 151.8%，Go 版 330.5%。<code>kcp-go</code> 开箱即用的高速主要靠内置 Packet Clocking，但在同等驱动方式下，C 的单位吞吐 CPU 成本低一半以上。</p>
+<h2>随机丢包：纯 ARQ 对比与 FEC 的代价</h2>
+<p>把基础 RTT 设为 60ms（单向 30ms），双向对称注入 1%、5%、10%、20% 随机丢包，带宽不设限。</p>
+<p><img src="/img/blog/202612/kcp-chart_loss_goodput.svg" alt="随机丢包吞吐对比"></p>
+<p><img src="/img/blog/202612/kcp-chart_loss_ping_p99.svg" alt="随机丢包 Ping P99 延迟对比"></p>
+<p>大流有效吞吐（Mbps）和括号里的线速放大倍数如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">实现</th>
+<th style="text-align:right">1% 丢包</th>
+<th style="text-align:right">5% 丢包</th>
+<th style="text-align:right">10% 丢包</th>
+<th style="text-align:right">20% 丢包</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>c-kcp-base</code></td>
+<td style="text-align:right">21.89 (<code>1.14x</code>)</td>
+<td style="text-align:right">15.20 (<code>1.49x</code>)</td>
+<td style="text-align:right">12.69 (<code>1.57x</code>)</td>
+<td style="text-align:right">8.00 (<code>1.95x</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>c-kcp-clocked</code></td>
+<td style="text-align:right">25.36 (<code>1.09x</code>)</td>
+<td style="text-align:right">17.44 (<code>1.18x</code>)</td>
+<td style="text-align:right">12.18 (<code>1.27x</code>)</td>
+<td style="text-align:right">7.67 (<code>1.65x</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>go-kcp-raw</code></td>
+<td style="text-align:right">24.11 (<code>1.08x</code>)</td>
+<td style="text-align:right">17.24 (<code>1.16x</code>)</td>
+<td style="text-align:right">14.72 (<code>1.29x</code>)</td>
+<td style="text-align:right">9.59 (<code>1.63x</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>go-kcp-fec10_3</code></td>
+<td style="text-align:right">43.18 (<code>1.39x</code>)</td>
+<td style="text-align:right">37.27 (<code>1.43x</code>)</td>
+<td style="text-align:right">29.68 (<code>1.56x</code>)</td>
+<td style="text-align:right">15.21 (<code>1.87x</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>go-kcp-fec10_3-gcm</code></td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">30.98 (<code>1.58x</code>)</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>tcp-cubic</code></td>
+<td style="text-align:right">1.65 (<code>1.08x</code>)</td>
+<td style="text-align:right">0.91 (<code>1.13x</code>)</td>
+<td style="text-align:right">0.63 (<code>1.17x</code>)</td>
+<td style="text-align:right">0.00 (超时)</td>
+</tr>
+</tbody>
+</table>
+<p>实时小包 Ping（256B / 20ms）的 平均 / P50 / P99（ms）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">实现</th>
+<th style="text-align:center">1% 丢包</th>
+<th style="text-align:center">5% 丢包</th>
+<th style="text-align:center">10% 丢包</th>
+<th style="text-align:center">20% 丢包</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>c-kcp-base</code></td>
+<td style="text-align:center">78 / 80 / 140</td>
+<td style="text-align:center">98 / 80 / 240</td>
+<td style="text-align:center">119 / 111 / 250</td>
+<td style="text-align:center">201 / 171 / 410</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>c-kcp-clocked</code></td>
+<td style="text-align:center">65 / 61 / 131</td>
+<td style="text-align:center">79 / 61 / 151</td>
+<td style="text-align:center">105 / 95 / 255</td>
+<td style="text-align:center">168 / 160 / 360</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>go-kcp-raw</code></td>
+<td style="text-align:center">62 / 61 / 82</td>
+<td style="text-align:center">84 / 61 / 187</td>
+<td style="text-align:center">111 / 111 / 236</td>
+<td style="text-align:center">155 / 141 / 346</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>go-kcp-fec10_3</code></td>
+<td style="text-align:center">62 / 61 / 96</td>
+<td style="text-align:center">73 / 61 / 154</td>
+<td style="text-align:center">83 / 62 / 167</td>
+<td style="text-align:center">125 / 113 / 344</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>tcp-cubic</code></td>
+<td style="text-align:center">68 / 61 / 141</td>
+<td style="text-align:center">99 / 82 / 223</td>
+<td style="text-align:center">158 / 134 / 473</td>
+<td style="text-align:center">328 / 244 / 826</td>
+</tr>
+</tbody>
+</table>
+<p>拆开看有几点比较清楚：</p>
+<ul>
+<li>不开 FEC 的纯 ARQ 对决中，1%–5% 丢包下 <code>c-kcp-clocked</code> 和 <code>go-kcp-raw</code> 吞吐几乎一致；到 10%–20% 重度丢包时，<code>go-kcp-raw</code> 的吞吐高出 21%–25%，主要受益于线性 RTO 退避和改进后的 RTT 方差估算。</li>
+<li>开启 <code>10:3</code> FEC 后，大流吞吐基本是纯 ARQ 的 1.6 到 2.2 倍。10% 丢包下，接收端靠 FEC 直接恢复了 1700 个包，Ping 的 P50 也从 111ms 拉回 61.6ms——几乎贴着 60ms 物理 RTT。代价同样清晰：大流要多付出 25%–30% 的线速流量（放大到 <code>1.39x–1.87x</code>），256B 小包下因为凑齐分片加校验头的比例更大，线速放大到了 <code>2.1x–2.7x</code>。</li>
+<li>10% 丢包下把 <code>AES-GCM</code> 加密叠在 <code>10:3</code> FEC 上，吞吐是 30.98 Mbps，和未加密的 29.68 Mbps 在波动范围内几乎重合。在弱网带宽没有跑满 CPU 之前，带硬件 AES-NI 加速的 AEAD 加密基本没有吞吐惩罚。</li>
+</ul>
+<h2>突发丢包和乱序</h2>
+<p>真实无线链路往往不是独立随机丢包，而是成串掉包或者乱序。这里用 <code>tc netem loss gemodel 2% 25%</code> 模拟 Gilbert-Elliott 突发丢包（平均丢包约 7.4%，单次平均连续丢 4 个包），另用 <code>delay 30ms 10ms distribution normal reorder 10% 50%</code> 模拟 0% 丢包、高抖动加 10% 乱序。</p>
+<p>看 16KB 突发帧的整帧完成时间（平均 / P50 / P99，ms）：</p>
+<p><img src="/img/blog/202612/kcp-chart_burst_p99.svg" alt="恶劣网络下 16KB 帧完成时间 P99 对比"></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">场景（基础 RTT 60ms）</th>
+<th style="text-align:center"><code>c-kcp-base</code></th>
+<th style="text-align:center"><code>c-kcp-clocked</code></th>
+<th style="text-align:center"><code>go-kcp-raw</code></th>
+<th style="text-align:center"><code>go-kcp-fec10_3</code></th>
+<th style="text-align:center"><code>go-kcp-fec10_5</code></th>
+<th style="text-align:center"><code>tcp-cubic</code> (P99)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">10% 随机丢包</td>
+<td style="text-align:center">202 / 169 / 541</td>
+<td style="text-align:center">135 / 131 / 371</td>
+<td style="text-align:center">134 / 126 / 254</td>
+<td style="text-align:center">98 / 62 / 319</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">10048 ms</td>
+</tr>
+<tr>
+<td style="text-align:left">20% 随机丢包</td>
+<td style="text-align:center">240 / 241 / 460</td>
+<td style="text-align:center">279 / 250 / 611</td>
+<td style="text-align:center">203 / 194 / 425</td>
+<td style="text-align:center">150 / 130 / 327</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">20030 ms</td>
+</tr>
+<tr>
+<td style="text-align:left">突发丢包 GE（连丢 ~4 包）</td>
+<td style="text-align:center">101 / 80 / 311</td>
+<td style="text-align:center">93 / 61 / 261</td>
+<td style="text-align:center">90 / 62 / 196</td>
+<td style="text-align:center">72 / 62 / 148</td>
+<td style="text-align:center">72 / 62 / 130</td>
+<td style="text-align:center">11628 ms</td>
+</tr>
+<tr>
+<td style="text-align:left">抖动 ±20ms + 10% 乱序</td>
+<td style="text-align:center">89 / 90 / 113 (<code>1.24x</code>)</td>
+<td style="text-align:center">75 / 75 / 98 (<code>1.29x</code>)</td>
+<td style="text-align:center">80 / 81 / 104 (<code>1.83x</code>)</td>
+<td style="text-align:center">74 / 72 / 92 (<code>2.32x</code>)</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">114 ms (<code>1.13x</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>这两组实验各自暴露了一个平时不太容易注意到的特性。</p>
+<p>在突发丢包下，纯 ARQ 里 <code>go-kcp-raw</code> 的 16KB 帧 P99（196ms）明显低于 <code>c-kcp-clocked</code>（261ms），早重传对整帧尾包的收益非常明显。而 FEC 的配置则很讲究：面对平均连续丢 4 包的突发，<code>10:3</code> 最多只能救 3 个包，在 256B Ping 上 P99（262ms）甚至不如不开 FEC（244ms）；把校验片提高到覆盖突发长度的 <code>10:5</code> 后，Ping P99 立刻降到 187ms，16KB 帧 P99 降到 130ms。</p>
+<p>但换到“0% 丢包 + 10% 乱序”，早重传的反作用就出来了。<code>go-kcp-raw</code> 的 16KB 帧线速放大跳到了 <code>1.83x</code>，P50/P99（81 / 104ms）反而不如 <code>c-kcp-clocked</code>（75 / 98ms，放大 <code>1.29x</code>）。原因很简单：早重传只要看到 <code>fastack &gt; 0</code> 且没有新包入窗就立刻重传，乱序导致后发包偶尔先到 1 次，就会把尾包误判成丢包；原版 C 需要 <code>fastack &gt;= 2</code> 才触发快重传，在纯乱序下反而更克制。</p>
+<h2>带宽瓶颈与 TCP 共存</h2>
+<p>前面的丢包都是“链路还有余量，包随机掉了”。如果丢包来自真实的带宽瓶颈和路由器队列溢出，情况会完全反过来。</p>
+<p>我们在 <code>kcp-router</code> 上配置 <code>tbf rate 10mbit burst 32kb limit 64kb</code> 再串联 <code>netem delay 30ms</code>（RTT 60ms，0% 人为丢包），分别测了单流压满和与一条 TCP CUBIC 流共存。</p>
+<p><img src="/img/blog/202612/kcp-chart_congestion_goodput.svg" alt="10Mbps 瓶颈拥塞吞吐对比"></p>
+<p><img src="/img/blog/202612/kcp-chart_congestion_amp.svg" alt="10Mbps 瓶颈拥塞带宽放大倍数对比"></p>
+<p>单流跑 10Mbps 瓶颈：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">实现</th>
+<th style="text-align:right">Bulk 吞吐 (Mbps)</th>
+<th style="text-align:right">Wire Amp</th>
+<th style="text-align:right">重传段数</th>
+<th style="text-align:right">FEC 恢复</th>
+<th style="text-align:center">Burst 16KB P50 / P99 (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>tcp-cubic</code></td>
+<td style="text-align:right">9.22</td>
+<td style="text-align:right">1.10x</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:center">61.6 / 92.5</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>go-kcp-raw(nc=1)</code></td>
+<td style="text-align:right">8.21</td>
+<td style="text-align:right">1.26x</td>
+<td style="text-align:right">713</td>
+<td style="text-align:right">0</td>
+<td style="text-align:center">61.6 / 62.3</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>c-kcp-base(nc=1)</code></td>
+<td style="text-align:right">6.37</td>
+<td style="text-align:right">1.66x</td>
+<td style="text-align:right">2153</td>
+<td style="text-align:right">—</td>
+<td style="text-align:center">80.3 / 81.3</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>go-kcp-fec(nc=1)</code></td>
+<td style="text-align:right">5.95</td>
+<td style="text-align:right">1.75x</td>
+<td style="text-align:right">755</td>
+<td style="text-align:right">0</td>
+<td style="text-align:center">61.8 / 62.5</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>go-kcp-fec(nc=0)</code></td>
+<td style="text-align:right">2.56</td>
+<td style="text-align:right">1.40x</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">0</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>go-kcp-raw(nc=0)</code></td>
+<td style="text-align:right">2.27</td>
+<td style="text-align:right">1.05x</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:center">179.8 / 563.9</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>c-kcp-base(nc=0)</code></td>
+<td style="text-align:right">0.56</td>
+<td style="text-align:right">1.24x</td>
+<td style="text-align:right">126</td>
+<td style="text-align:right">—</td>
+<td style="text-align:center">2659 / 5331</td>
+</tr>
+</tbody>
+</table>
+<p>再看和一条 <code>tcp-cubic</code> 流同时跑在这条 10Mbps 瓶颈上的结果：</p>
+<p><img src="/img/blog/202612/kcp-chart_s7_fairness.svg" alt="S7 TCP 公平性竞争对比"></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">对照组合</th>
+<th style="text-align:right">被测流 A (Mbps)</th>
+<th style="text-align:right">共存 TCP (Mbps)</th>
+<th style="text-align:right">总吞吐 (Mbps)</th>
+<th style="text-align:right">TCP 占比</th>
+<th style="text-align:right">Jain 公平指数</th>
+<th style="text-align:right">线速放大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>tcp</code> vs <code>tcp</code></td>
+<td style="text-align:right">4.74</td>
+<td style="text-align:right">4.74</td>
+<td style="text-align:right">9.48</td>
+<td style="text-align:right">50.0%</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">1.07x</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>go-kcp-raw(nc=0)</code> vs <code>tcp</code></td>
+<td style="text-align:right">4.69</td>
+<td style="text-align:right">4.73</td>
+<td style="text-align:right">9.42</td>
+<td style="text-align:right">50.2%</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">1.09x</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>c-kcp-base(nc=0)</code> vs <code>tcp</code></td>
+<td style="text-align:right">0.56</td>
+<td style="text-align:right">8.82</td>
+<td style="text-align:right">9.39</td>
+<td style="text-align:right">94.0%</td>
+<td style="text-align:right">0.563</td>
+<td style="text-align:right">1.09x</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>c-kcp-base(nc=1)</code> vs <code>tcp</code></td>
+<td style="text-align:right">5.14</td>
+<td style="text-align:right">1.80</td>
+<td style="text-align:right">6.94</td>
+<td style="text-align:right">25.9%</td>
+<td style="text-align:right">0.812</td>
+<td style="text-align:right">1.48x</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>c-kcp-clocked(nc=1)</code> vs <code>tcp</code></td>
+<td style="text-align:right">5.54</td>
+<td style="text-align:right">1.66</td>
+<td style="text-align:right">7.20</td>
+<td style="text-align:right">23.1%</td>
+<td style="text-align:right">0.775</td>
+<td style="text-align:right">1.42x</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>go-kcp-raw(nc=1)</code> vs <code>tcp</code></td>
+<td style="text-align:right">5.94</td>
+<td style="text-align:right">1.70</td>
+<td style="text-align:right">7.63</td>
+<td style="text-align:right">22.2%</td>
+<td style="text-align:right">0.764</td>
+<td style="text-align:right">1.39x</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>go-kcp-fec(nc=1)</code> vs <code>tcp</code></td>
+<td style="text-align:right">5.01</td>
+<td style="text-align:right">1.04</td>
+<td style="text-align:right">6.05</td>
+<td style="text-align:right">17.2%</td>
+<td style="text-align:right">0.699</td>
+<td style="text-align:right">1.75x</td>
+</tr>
+</tbody>
+</table>
+<p>这两张表里有三个值得记住的结论。</p>
+<p>第一，真实带宽瓶颈下，TCP CUBIC 单流跑出 9.22 Mbps、线速放大只有 1.10x，稳稳领先所有 KCP 配置。</p>
+<p>第二，拥塞时开 FEC 是负收益。<code>go-kcp-fec(nc=1)</code> 的吞吐反而比不开 FEC 的 <code>go-kcp-raw(nc=1)</code> 低了 27%（5.95 vs 8.21 Mbps），而且 <code>fec_recovered</code> 是 0。路由器尾丢包经常连续溢出，FEC 救不回来，多发出去的 30% 校验包只会白白挤占瓶颈带宽；和 TCP 共存时，它把 TCP 压到只剩 1.04 Mbps，整条链路的总有效吞吐也跌到了 6.05 Mbps。</p>
+<p>第三，一个意料之外的结果出现在 <code>go-kcp-raw(nc=0)</code> 上：单流跑 64KB 浅队列时它只有 2.27 Mbps，但和 TCP 共存时却跑出了 4.69 vs 4.73 Mbps（Jain 公平指数 1.000，总吞吐 9.42 Mbps）。原因是 <code>kcp-go</code> 的 Packet Clocking 让 ACK 实时推动 Reno 窗口增长，节奏和 TCP 很接近；而周期刷新的 <code>c-kcp-base(nc=0)</code> 每次醒来成批吐包，在 64KB 浅队列上频繁撞墙降窗，只能拿到 0.56 Mbps。</p>
+<h2>断网后的恢复速度</h2>
+<p>为了验证前面源码里看到的 RTO 退避差异，在 60ms RTT 无丢包链路上正常发 Ping 两秒后，用 <code>iptables -I FORWARD -j DROP</code> 把路由器彻底掐断 2 秒和 5 秒，再删除规则恢复链路。</p>
+<p>恢复耗时定义为“客户端观测到的最大收包静默间隔减去实际断网时长”，数值越接近 60ms 物理 RTT，说明链路一通协议就越快反应过来。</p>
+<p><img src="/img/blog/202612/kcp-chart_s8_blackout.svg" alt="S8 黑洞断网恢复时间对比"></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">实现与配置</th>
+<th style="text-align:left">RTO 退避方式</th>
+<th style="text-align:right">2s 断网恢复 (ms)</th>
+<th style="text-align:right">5s 断网恢复 (ms)</th>
+<th style="text-align:right">5s 期间 RTO 重传次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>go-kcp-raw(ndl=0)</code></td>
+<td style="text-align:left">线性 <code>+= rx_rto</code></td>
+<td style="text-align:right">54.9</td>
+<td style="text-align:right">146.8</td>
+<td style="text-align:right">1489</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>go-kcp-raw(ndl=1)</code></td>
+<td style="text-align:left">线性 <code>+= rx_rto/2</code></td>
+<td style="text-align:right">144.6</td>
+<td style="text-align:right">156.7</td>
+<td style="text-align:right">2473</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>go-kcp-fec(ndl=1)</code></td>
+<td style="text-align:left">线性 <code>+= rx_rto/2</code></td>
+<td style="text-align:right">145.7</td>
+<td style="text-align:right">159.7</td>
+<td style="text-align:right">2474</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>c-kcp-clocked(ndl=1)</code></td>
+<td style="text-align:left">1.5x 指数退避</td>
+<td style="text-align:right">212.4</td>
+<td style="text-align:right">208.0</td>
+<td style="text-align:right">1793</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>c-kcp-base(ndl=1)</code></td>
+<td style="text-align:left">1.5x 指数退避</td>
+<td style="text-align:right">327.8</td>
+<td style="text-align:right">455.9</td>
+<td style="text-align:right">1831</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>c-kcp-base(ndl=0)</code></td>
+<td style="text-align:left">2x 指数退避</td>
+<td style="text-align:right">267.9</td>
+<td style="text-align:right">1261.2</td>
+<td style="text-align:right">1141</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>tcp-cubic</code></td>
+<td style="text-align:left">2x 指数退避</td>
+<td style="text-align:right">160.5</td>
+<td style="text-align:right">4250.9</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table>
+<p>5 秒断网把三种退避曲线拉得非常开：TCP 恢复后还要再等 4.25 秒，原版 C <code>nodelay=0</code> 要等 1.26 秒，原版 C <code>nodelay=1</code> 缩短到 208–456 ms，而线性退避的 <code>kcp-go</code> 在链路接通后 150ms 左右就恢复了。当然代价也很诚实，断网 5 秒期间 <code>go-kcp-raw(ndl=1)</code> 发出了 2473 次超时重传，大约是原版 C <code>ndl=0</code> 的两倍。</p>
+<h2>500 并发连接下的 CPU 和内存</h2>
+<p>单流对比往往会掩盖运行时开销。这一组在客户端和服务端之间同时建立 100 和 500 条独立会话，每条会话每 50ms 发一个 128B Echo（500 连接总负载接近 10,000 msg/s），容器限制为 2 CPU / 1GB 内存。</p>
+<p>原版 C 这边是标准的单线程 <code>epoll</code> 托管所有 <code>ikcpcb</code> 会话；<code>kcp-go</code> 使用单个 <code>ListenWithOptions</code> 监听端口（底层 <code>recvmmsg</code> + 共享定时器 + 共享发送协程池），每条 <code>AcceptKCP</code> 会话起一个读写 goroutine。</p>
+<p><img src="/img/blog/202612/kcp-chart_s9_cpu.svg" alt="S9 高并发服务端 CPU 对比"></p>
+<p><img src="/img/blog/202612/kcp-chart_s9_p99.svg" alt="S9 高并发 P99 延迟对比"></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">场景</th>
+<th style="text-align:left">实现</th>
+<th style="text-align:right">QPS (msg/s)</th>
+<th style="text-align:right">P50 / P99 (ms)</th>
+<th style="text-align:right">Server CPU</th>
+<th style="text-align:right">Server 内存</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">无损 100 并发</td>
+<td style="text-align:left"><code>c-kcp-clocked</code></td>
+<td style="text-align:right">1920</td>
+<td style="text-align:right">0.2 / 0.5</td>
+<td style="text-align:right">20.2%</td>
+<td style="text-align:right">2.3 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">无损 100 并发</td>
+<td style="text-align:left"><code>go-kcp-raw</code></td>
+<td style="text-align:right">1914</td>
+<td style="text-align:right">1.4 / 4.4</td>
+<td style="text-align:right">68.7%</td>
+<td style="text-align:right">2.3 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">无损 100 并发</td>
+<td style="text-align:left"><code>tcp-cubic</code></td>
+<td style="text-align:right">1959</td>
+<td style="text-align:right">0.8 / 2.4</td>
+<td style="text-align:right">34.1%</td>
+<td style="text-align:right">4.5 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">无损 500 并发</td>
+<td style="text-align:left"><code>c-kcp-base</code></td>
+<td style="text-align:right">9571</td>
+<td style="text-align:right">14.0 / 20.7</td>
+<td style="text-align:right">31.4%</td>
+<td style="text-align:right">2.1 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">无损 500 并发</td>
+<td style="text-align:left"><code>c-kcp-clocked</code></td>
+<td style="text-align:right">9598</td>
+<td style="text-align:right">0.2 / 2.0</td>
+<td style="text-align:right">28.6%</td>
+<td style="text-align:right">2.1 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">无损 500 并发</td>
+<td style="text-align:left"><code>go-kcp-raw</code></td>
+<td style="text-align:right">9314</td>
+<td style="text-align:right">4.3 / 86.8</td>
+<td style="text-align:right">145.1%</td>
+<td style="text-align:right">2.3 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">无损 500 并发</td>
+<td style="text-align:left"><code>go-kcp-fec10_3</code></td>
+<td style="text-align:right">9247</td>
+<td style="text-align:right">7.7 / 104.6</td>
+<td style="text-align:right">154.4%</td>
+<td style="text-align:right">2.1 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">无损 500 并发</td>
+<td style="text-align:left"><code>tcp-cubic</code></td>
+<td style="text-align:right">9765</td>
+<td style="text-align:right">6.7 / 24.8</td>
+<td style="text-align:right">117.1%</td>
+<td style="text-align:right">10.0 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">5% 丢包 100 并发</td>
+<td style="text-align:left"><code>c-kcp-clocked</code></td>
+<td style="text-align:right">1849</td>
+<td style="text-align:right">60.4 / 220.2</td>
+<td style="text-align:right">14.8%</td>
+<td style="text-align:right">3.5 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">5% 丢包 100 并发</td>
+<td style="text-align:left"><code>go-kcp-raw</code></td>
+<td style="text-align:right">1889</td>
+<td style="text-align:right">61.4 / 180.8</td>
+<td style="text-align:right">67.4%</td>
+<td style="text-align:right">10.4 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">5% 丢包 100 并发</td>
+<td style="text-align:left"><code>tcp-cubic</code></td>
+<td style="text-align:right">831</td>
+<td style="text-align:right">60.7 / 452.4</td>
+<td style="text-align:right">3.0%</td>
+<td style="text-align:right">3.8 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">5% 丢包 500 并发</td>
+<td style="text-align:left"><code>c-kcp-base</code></td>
+<td style="text-align:right">9235</td>
+<td style="text-align:right">74.4 / 247.0</td>
+<td style="text-align:right">29.2%</td>
+<td style="text-align:right">6.9 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">5% 丢包 500 并发</td>
+<td style="text-align:left"><code>c-kcp-clocked</code></td>
+<td style="text-align:right">9059</td>
+<td style="text-align:right">60.3 / 219.4</td>
+<td style="text-align:right">29.4%</td>
+<td style="text-align:right">6.6 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">5% 丢包 500 并发</td>
+<td style="text-align:left"><code>go-kcp-raw</code></td>
+<td style="text-align:right">9069</td>
+<td style="text-align:right">61.4 / 223.4</td>
+<td style="text-align:right">101.2%</td>
+<td style="text-align:right">36.0 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">5% 丢包 500 并发</td>
+<td style="text-align:left"><code>go-kcp-fec10_3</code></td>
+<td style="text-align:right">8910</td>
+<td style="text-align:right">61.1 / 212.0</td>
+<td style="text-align:right">104.7%</td>
+<td style="text-align:right">88.2 MB</td>
+</tr>
+<tr>
+<td style="text-align:left">5% 丢包 500 并发</td>
+<td style="text-align:left"><code>tcp-cubic</code></td>
+<td style="text-align:right">0 (建连超时)</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1.0%</td>
+<td style="text-align:right">5.8 MB</td>
+</tr>
+</tbody>
+</table>
+<p>有两件事看数据前不太容易猜到：</p>
+<p>第一，5% 丢包下同时起 500 条连接，TCP 因为 SYN 丢包触发建连重试，直接把客户端拖到超时；所有 KCP 组因为无握手开销，全部稳定跑在 9000 QPS 左右。</p>
+<p>第二，高并发单机密度上，C 和 Go 拉开了明显距离。500 并发 5% 丢包时，单线程 C 服务端只占了 29.4% CPU 和 6.6 MB 内存；<code>go-kcp-raw</code> 占了 101.2% CPU 和 36.0 MB 内存；开了 FEC 后因为 500 路会话都要维护解码分片缓存，内存涨到了 88.2 MB（C 版的 13 倍）。CPU 还没吃紧时（100 并发 5% 丢包），<code>go-kcp-raw</code> 靠早重传拿到更好的 P99（180.8ms vs C 版 220.2ms）；到了 500 并发、2 核接近打满后，Go 侧更高的运行时开销开始反映在尾延迟上，无损 P99 涨到 86.8ms，而 C 版只有 2.0ms。</p>
+<h2>互通、加密、autoTune 和 OOB</h2>
+<p>性能之外，还顺手验证了四个功能点：</p>
+<ul>
+<li><strong>C 与 Go 原生互通</strong>：关闭 <code>kcp-go</code> 的加密和 FEC 后，附加头长度为 0，发出去的就是原生 24 字节头 KCP 包。在 60ms RTT + 5% 丢包下，双向跑 <code>bench_c</code> ↔ <code>bench_go</code> 大流和 Ping，FNV-1a 校验全部一致。</li>
+<li><strong>比特损坏与加密对比</strong>：路由器注入 <code>tc netem corrupt 2%</code>（20ms RTT），各组大流校验都正常。顺带对比了两种加密模式：<code>go-kcp-aes-gcm</code> 跑出 63.5 Mbps，传统 <code>go-kcp-aes-cfb</code> 只有 47.5 Mbps。AES-GCM 既有 AEAD 防篡改认证，又走硬件加速，比 CFB 快了三成多，没理由再选旧的 CFB 模式。</li>
+<li><strong>FEC <code>autoTune</code></strong>：服务端配 <code>10:3</code>、客户端故意发 <code>10:5</code>（10% 丢包），接收端根据包序号周期自动切到了 <code>10:5</code>，并靠 FEC 恢复了 56 个丢包，40 帧全部收齐。</li>
+<li><strong>带外通道 OOB</strong>：<code>kcp-go</code> 的 <code>SendOOB</code> 必须开启 FEC 才能使用，因为它复用 FEC 头部字段做解复用。实测在 10Mbps 拥塞下满载 KCP 流同时发 60 个 OOB Ping，60 个全收到，但 OOB 的 P50 依然高达 661ms。它绕得过 KCP 协议层的队头阻塞和重传，绕不过同一条物理链路的路由器队列积压。</li>
+</ul>
+<h2>总结</h2>
+<p>跑完这轮实验，回到开头那几个问题，答案基本清楚了：</p>
+<ul>
+<li>原版 C 如果只靠 <code>ikcp_update</code> 周期刷新，吞吐和基础延迟都会吃亏；只要补上事件驱动 flush，无损和轻度丢包下的性能就能追平 <code>go-kcp-raw</code>，而且 CPU 和内存开销低很多。</li>
+<li>不开 FEC 时，<code>kcp-go</code> 在重度随机丢包（10%–20%）、突发大帧尾包和长断网恢复上确实占优，主要归功于 Packet Clocking、早重传和线性 RTO 退避。但早重传在纯乱序、零丢包链路上会带来明显的误重传流量放大。</li>
+<li>FEC 在带宽充裕的随机丢包和突发丢包下收益很大，但校验片数量要大于等于典型突发长度（连丢 4 包时 <code>10:3</code> 不太管用，<code>10:5</code> 才立竿见影）；在这组真实带宽瓶颈实验里，FEC 反而帮了倒忙——恢复数为 0，还白白吃掉 30% 带宽。</li>
+<li>如果业务要跑在共享拥塞链路上，这组 10Mbps / 64KB 队列实验里的 <code>go-kcp-raw(nc=0)</code> 可以和 TCP CUBIC 做到 50/50 公平共存；而 <code>FEC + nc=1</code> 同时拖垮了共存 TCP 和链路总利用率。</li>
+<li>用 <code>kcp-go</code> 记得显式调大 <code>SetWindowSize</code>（默认 <code>rcv_wnd</code> 只有 32），需要加密时直接选 AES-GCM。</li>
+<li>选型上也没什么悬念：做跨境隧道、弱网加速或需要开箱即用的加密/FEC，直接用 <code>kcp-go</code> 省事且弱网表现好；做单机高并发游戏网关或对 CPU、内存密度敏感的服务，原版 C 加上事件驱动 flush 依然很能打。</li>
+</ul>
+<p>协议参数和理论分析看着都挺直观，但像“拥塞下 FEC 恢复数为 0”“乱序触发早重传放大”“500 并发下 Go 尾延迟反超”这些现象，不搭一个带真实瓶颈队列的环境跑一遍，光读源码确实不太容易拍准。好在用三个容器配 <code>tc</code> 把环境立起来以后，所有对比都能落到具体数字上。</p>
+
+  </div>
+
+    
+  <div class="icp"> lyyyuna <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow">沪ICP备2025110782号-1</a></div>
+</div>
+
+
+<script>
+  (function () {
+    if (!document.querySelector('pre.mermaid')) return;
+    var s = document.createElement('script');
+    s.src = '/libs/mermaid/mermaid.min.js';
+    s.onload = function () {
+      window.mermaid.initialize({ startOnLoad: false });
+      window.mermaid.run({ querySelector: 'pre.mermaid' });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    processEscapes: true,
+    tags: 'ams'
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script id="MathJax-script" async src="/libs/mathjax/tex-mml-chtml.js"></script>
+
+
+<div id="stats" class="icp"></div> <!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-1G7RNXMWQX"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-1G7RNXMWQX');
+</script> <script async src="https://analytics.lyyyuna.com/v1/stats.js"></script>
+
+
+</body>
+</html>

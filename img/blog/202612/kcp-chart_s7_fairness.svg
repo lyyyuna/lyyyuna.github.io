@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff;">
+<rect width="920" height="440" fill="#ffffff"/>
+<text x="78" y="28" font-size="18" font-weight="700" fill="#1a1a1a">S7: TCP Coexistence &amp; Fairness on 10Mbps Bottleneck (64KB Queue, 60ms RTT)</text>
+<text x="78" y="48" font-size="12" fill="#666666">Flow A (subject) vs Flow B (coexisting TCP CUBIC). Ideal fair share = 4.7 vs 4.7 Mbps (Jain = 1.0).</text>
+<line x1="78" y1="348.0" x2="890" y2="348.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="352.0" font-size="11" fill="#555" text-anchor="end">0</text>
+<line x1="78" y1="292.0" x2="890" y2="292.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="296.0" font-size="11" fill="#555" text-anchor="end">2</text>
+<line x1="78" y1="236.0" x2="890" y2="236.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="240.0" font-size="11" fill="#555" text-anchor="end">4</text>
+<line x1="78" y1="180.0" x2="890" y2="180.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="184.0" font-size="11" fill="#555" text-anchor="end">7</text>
+<line x1="78" y1="124.0" x2="890" y2="124.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="128.0" font-size="11" fill="#555" text-anchor="end">9</text>
+<line x1="78" y1="68.0" x2="890" y2="68.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="72.0" font-size="11" fill="#555" text-anchor="end">11</text>
+<line x1="78" y1="68" x2="78" y2="348" stroke="#999" stroke-width="1.2"/>
+<line x1="78" y1="348" x2="890" y2="348" stroke="#999" stroke-width="1.2"/>
+<text x="20" y="208.0" font-size="12" fill="#444" text-anchor="middle" transform="rotate(-90 20 208.0)">Goodput (Mbps)</text>
+<text x="136.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">tcp</text>
+<rect x="95.2" y="226.3" width="25.8" height="121.7" fill="#e15759" rx="2"/>
+<text x="108.2" y="222.3" font-size="9.5" fill="#333" text-anchor="middle">4.7</text>
+<rect x="123.1" y="226.2" width="25.8" height="121.8" fill="#4e79a7" rx="2"/>
+<text x="136.0" y="222.2" font-size="9.5" fill="#333" text-anchor="middle">4.7</text>
+<rect x="150.9" y="104.5" width="25.8" height="243.5" fill="#59a14f" rx="2"/>
+<text x="163.8" y="100.5" font-size="9.5" fill="#333" text-anchor="middle">9.5</text>
+<text x="252.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">c-kcp-base(nc=1)</text>
+<rect x="211.2" y="216.0" width="25.8" height="132.0" fill="#e15759" rx="2"/>
+<text x="224.2" y="212.0" font-size="9.5" fill="#333" text-anchor="middle">5.1</text>
+<rect x="239.1" y="301.8" width="25.8" height="46.2" fill="#4e79a7" rx="2"/>
+<text x="252.0" y="297.8" font-size="9.5" fill="#333" text-anchor="middle">1.8</text>
+<rect x="266.9" y="169.8" width="25.8" height="178.2" fill="#59a14f" rx="2"/>
+<text x="279.8" y="165.8" font-size="9.5" fill="#333" text-anchor="middle">6.9</text>
+<text x="368.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">c-kcp-base(nc=0)</text>
+<rect x="327.2" y="333.6" width="25.8" height="14.4" fill="#e15759" rx="2"/>
+<text x="340.2" y="329.6" font-size="9.5" fill="#333" text-anchor="middle">0.6</text>
+<rect x="355.1" y="121.3" width="25.8" height="226.7" fill="#4e79a7" rx="2"/>
+<text x="368.0" y="117.3" font-size="9.5" fill="#333" text-anchor="middle">8.8</text>
+<rect x="382.9" y="106.9" width="25.8" height="241.1" fill="#59a14f" rx="2"/>
+<text x="395.8" y="102.9" font-size="9.5" fill="#333" text-anchor="middle">9.4</text>
+<text x="484.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">c-kcp-clocked(nc=1)</text>
+<rect x="443.2" y="205.8" width="25.8" height="142.2" fill="#e15759" rx="2"/>
+<text x="456.2" y="201.8" font-size="9.5" fill="#333" text-anchor="middle">5.5</text>
+<rect x="471.1" y="305.3" width="25.8" height="42.7" fill="#4e79a7" rx="2"/>
+<text x="484.0" y="301.3" font-size="9.5" fill="#333" text-anchor="middle">1.7</text>
+<rect x="498.9" y="163.1" width="25.8" height="184.9" fill="#59a14f" rx="2"/>
+<text x="511.8" y="159.1" font-size="9.5" fill="#333" text-anchor="middle">7.2</text>
+<text x="600.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">go-kcp-raw(nc=1)</text>
+<rect x="559.2" y="195.5" width="25.8" height="152.5" fill="#e15759" rx="2"/>
+<text x="572.2" y="191.5" font-size="9.5" fill="#333" text-anchor="middle">5.9</text>
+<rect x="587.1" y="304.5" width="25.8" height="43.5" fill="#4e79a7" rx="2"/>
+<text x="600.0" y="300.5" font-size="9.5" fill="#333" text-anchor="middle">1.7</text>
+<rect x="614.9" y="151.9" width="25.8" height="196.1" fill="#59a14f" rx="2"/>
+<text x="627.8" y="147.9" font-size="9.5" fill="#333" text-anchor="middle">7.6</text>
+<text x="716.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">go-kcp-raw(nc=0)</text>
+<rect x="675.2" y="227.4" width="25.8" height="120.6" fill="#e15759" rx="2"/>
+<text x="688.2" y="223.4" font-size="9.5" fill="#333" text-anchor="middle">4.7</text>
+<rect x="703.1" y="226.5" width="25.8" height="121.5" fill="#4e79a7" rx="2"/>
+<text x="716.0" y="222.5" font-size="9.5" fill="#333" text-anchor="middle">4.7</text>
+<rect x="730.9" y="106.0" width="25.8" height="242.0" fill="#59a14f" rx="2"/>
+<text x="743.8" y="102.0" font-size="9.5" fill="#333" text-anchor="middle">9.4</text>
+<text x="832.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">go-kcp-fec(nc=1)</text>
+<rect x="791.2" y="219.2" width="25.8" height="128.8" fill="#e15759" rx="2"/>
+<text x="804.2" y="215.2" font-size="9.5" fill="#333" text-anchor="middle">5.0</text>
+<rect x="819.1" y="321.3" width="25.8" height="26.7" fill="#4e79a7" rx="2"/>
+<text x="832.0" y="317.3" font-size="9.5" fill="#333" text-anchor="middle">1.0</text>
+<rect x="846.9" y="192.5" width="25.8" height="155.5" fill="#59a14f" rx="2"/>
+<text x="859.8" y="188.5" font-size="9.5" fill="#333" text-anchor="middle">6.1</text>
+<rect x="78" y="398" width="12" height="12" fill="#e15759" rx="2"/>
+<text x="94" y="408" font-size="11.5" fill="#333">Subject Flow (A)</text>
+<rect x="224" y="398" width="12" height="12" fill="#4e79a7" rx="2"/>
+<text x="240" y="408" font-size="11.5" fill="#333">Coexisting TCP (B)</text>
+<rect x="384" y="398" width="12" height="12" fill="#59a14f" rx="2"/>
+<text x="400" y="408" font-size="11.5" fill="#333">Total Goodput</text>
+</svg>

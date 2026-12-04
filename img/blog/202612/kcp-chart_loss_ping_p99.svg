@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff;">
+<rect width="920" height="440" fill="#ffffff"/>
+<text x="78" y="28" font-size="18" font-weight="700" fill="#1a1a1a">Random Packet Loss: Real-Time Ping P99 Latency (RTT 60ms)</text>
+<text x="78" y="48" font-size="12" fill="#666666">Lower is better (ms). 256B message every 20ms, pipelined.</text>
+<line x1="78" y1="348.0" x2="890" y2="348.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="352.0" font-size="11" fill="#555" text-anchor="end">0</text>
+<line x1="78" y1="292.0" x2="890" y2="292.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="296.0" font-size="11" fill="#555" text-anchor="end">200</text>
+<line x1="78" y1="236.0" x2="890" y2="236.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="240.0" font-size="11" fill="#555" text-anchor="end">400</text>
+<line x1="78" y1="180.0" x2="890" y2="180.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="184.0" font-size="11" fill="#555" text-anchor="end">600</text>
+<line x1="78" y1="124.0" x2="890" y2="124.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="128.0" font-size="11" fill="#555" text-anchor="end">800</text>
+<line x1="78" y1="68.0" x2="890" y2="68.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="72.0" font-size="11" fill="#555" text-anchor="end">1000</text>
+<line x1="78" y1="68" x2="78" y2="348" stroke="#999" stroke-width="1.2"/>
+<line x1="78" y1="348" x2="890" y2="348" stroke="#999" stroke-width="1.2"/>
+<text x="20" y="208.0" font-size="12" fill="#444" text-anchor="middle" transform="rotate(-90 20 208.0)">P99 Latency (ms)</text>
+<text x="179.5" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">1% Loss</text>
+<rect x="107.4" y="308.7" width="27.2" height="39.3" fill="#4e79a7" rx="2"/>
+<text x="121.0" y="304.7" font-size="9.5" fill="#333" text-anchor="middle">140</text>
+<rect x="136.7" y="311.5" width="27.2" height="36.5" fill="#59a14f" rx="2"/>
+<text x="150.3" y="307.5" font-size="9.5" fill="#333" text-anchor="middle">130</text>
+<rect x="165.9" y="325.2" width="27.2" height="22.8" fill="#f28e2b" rx="2"/>
+<text x="179.5" y="321.2" font-size="9.5" fill="#333" text-anchor="middle">81.5</text>
+<rect x="195.1" y="321.2" width="27.2" height="26.8" fill="#e15759" rx="2"/>
+<text x="208.7" y="317.2" font-size="9.5" fill="#333" text-anchor="middle">95.6</text>
+<rect x="224.3" y="308.4" width="27.2" height="39.6" fill="#76b7b2" rx="2"/>
+<text x="238.0" y="304.4" font-size="9.5" fill="#333" text-anchor="middle">141</text>
+<text x="382.5" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">5% Loss</text>
+<rect x="310.4" y="280.8" width="27.2" height="67.2" fill="#4e79a7" rx="2"/>
+<text x="324.0" y="276.8" font-size="9.5" fill="#333" text-anchor="middle">240</text>
+<rect x="339.7" y="305.7" width="27.2" height="42.3" fill="#59a14f" rx="2"/>
+<text x="353.3" y="301.7" font-size="9.5" fill="#333" text-anchor="middle">151</text>
+<rect x="368.9" y="295.7" width="27.2" height="52.3" fill="#f28e2b" rx="2"/>
+<text x="382.5" y="291.7" font-size="9.5" fill="#333" text-anchor="middle">187</text>
+<rect x="398.1" y="304.8" width="27.2" height="43.2" fill="#e15759" rx="2"/>
+<text x="411.7" y="300.8" font-size="9.5" fill="#333" text-anchor="middle">154</text>
+<rect x="427.3" y="285.5" width="27.2" height="62.5" fill="#76b7b2" rx="2"/>
+<text x="441.0" y="281.5" font-size="9.5" fill="#333" text-anchor="middle">223</text>
+<text x="585.5" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">10% Loss</text>
+<rect x="513.4" y="277.9" width="27.2" height="70.1" fill="#4e79a7" rx="2"/>
+<text x="527.0" y="273.9" font-size="9.5" fill="#333" text-anchor="middle">250</text>
+<rect x="542.7" y="276.6" width="27.2" height="71.4" fill="#59a14f" rx="2"/>
+<text x="556.3" y="272.6" font-size="9.5" fill="#333" text-anchor="middle">255</text>
+<rect x="571.9" y="281.9" width="27.2" height="66.1" fill="#f28e2b" rx="2"/>
+<text x="585.5" y="277.9" font-size="9.5" fill="#333" text-anchor="middle">236</text>
+<rect x="601.1" y="301.3" width="27.2" height="46.7" fill="#e15759" rx="2"/>
+<text x="614.7" y="297.3" font-size="9.5" fill="#333" text-anchor="middle">167</text>
+<rect x="630.3" y="215.6" width="27.2" height="132.4" fill="#76b7b2" rx="2"/>
+<text x="644.0" y="211.6" font-size="9.5" fill="#333" text-anchor="middle">473</text>
+<text x="788.5" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">20% Loss</text>
+<rect x="716.4" y="233.2" width="27.2" height="114.8" fill="#4e79a7" rx="2"/>
+<text x="730.0" y="229.2" font-size="9.5" fill="#333" text-anchor="middle">410</text>
+<rect x="745.7" y="247.2" width="27.2" height="100.8" fill="#59a14f" rx="2"/>
+<text x="759.3" y="243.2" font-size="9.5" fill="#333" text-anchor="middle">360</text>
+<rect x="774.9" y="251.1" width="27.2" height="96.9" fill="#f28e2b" rx="2"/>
+<text x="788.5" y="247.1" font-size="9.5" fill="#333" text-anchor="middle">346</text>
+<rect x="804.1" y="251.8" width="27.2" height="96.2" fill="#e15759" rx="2"/>
+<text x="817.7" y="247.8" font-size="9.5" fill="#333" text-anchor="middle">343</text>
+<rect x="833.3" y="116.6" width="27.2" height="231.4" fill="#76b7b2" rx="2"/>
+<text x="847.0" y="112.6" font-size="9.5" fill="#333" text-anchor="middle">826</text>
+<rect x="78" y="398" width="12" height="12" fill="#4e79a7" rx="2"/>
+<text x="94" y="408" font-size="11.5" fill="#333">c-kcp-base</text>
+<rect x="193" y="398" width="12" height="12" fill="#59a14f" rx="2"/>
+<text x="209" y="408" font-size="11.5" fill="#333">c-kcp-clocked</text>
+<rect x="318" y="398" width="12" height="12" fill="#f28e2b" rx="2"/>
+<text x="334" y="408" font-size="11.5" fill="#333">go-kcp-raw</text>
+<rect x="433" y="398" width="12" height="12" fill="#e15759" rx="2"/>
+<text x="449" y="408" font-size="11.5" fill="#333">go-kcp-fec10_3</text>
+<rect x="565" y="398" width="12" height="12" fill="#76b7b2" rx="2"/>
+<text x="581" y="408" font-size="11.5" fill="#333">tcp-cubic</text>
+</svg>

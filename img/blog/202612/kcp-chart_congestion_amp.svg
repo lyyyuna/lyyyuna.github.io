@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff;">
+<rect width="920" height="440" fill="#ffffff"/>
+<text x="78" y="28" font-size="18" font-weight="700" fill="#1a1a1a">10Mbps Bottleneck Congestion: Bandwidth Amplification (Wire / Goodput)</text>
+<text x="78" y="48" font-size="12" fill="#666666">Lower is cleaner (1.0x = zero overhead). Shows FEC &amp; nc=1 bandwidth amplification under congestion.</text>
+<line x1="78" y1="348.0" x2="890" y2="348.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="352.0" font-size="11" fill="#555" text-anchor="end">0.0</text>
+<line x1="78" y1="292.0" x2="890" y2="292.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="296.0" font-size="11" fill="#555" text-anchor="end">0.4</text>
+<line x1="78" y1="236.0" x2="890" y2="236.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="240.0" font-size="11" fill="#555" text-anchor="end">0.8</text>
+<line x1="78" y1="180.0" x2="890" y2="180.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="184.0" font-size="11" fill="#555" text-anchor="end">1.2</text>
+<line x1="78" y1="124.0" x2="890" y2="124.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="128.0" font-size="11" fill="#555" text-anchor="end">1.6</text>
+<line x1="78" y1="68.0" x2="890" y2="68.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="72.0" font-size="11" fill="#555" text-anchor="end">2.0</text>
+<line x1="78" y1="68" x2="78" y2="348" stroke="#999" stroke-width="1.2"/>
+<line x1="78" y1="348" x2="890" y2="348" stroke="#999" stroke-width="1.2"/>
+<text x="20" y="208.0" font-size="12" fill="#444" text-anchor="middle" transform="rotate(-90 20 208.0)">Ratio (x)</text>
+<text x="484.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">Wire Amplification (x)</text>
+<rect x="192.7" y="116.3" width="81.5" height="231.7" fill="#4e79a7" rx="2"/>
+<text x="233.4" y="112.3" font-size="9.5" fill="#333" text-anchor="middle">1.7x</text>
+<rect x="276.2" y="174.5" width="81.5" height="173.5" fill="#a0cbe8" rx="2"/>
+<text x="317.0" y="170.5" font-size="9.5" fill="#333" text-anchor="middle">1.2x</text>
+<rect x="359.7" y="171.5" width="81.5" height="176.5" fill="#f28e2b" rx="2"/>
+<text x="400.5" y="167.5" font-size="9.5" fill="#333" text-anchor="middle">1.3x</text>
+<rect x="443.2" y="200.7" width="81.5" height="147.3" fill="#ffbe7d" rx="2"/>
+<text x="484.0" y="196.7" font-size="9.5" fill="#333" text-anchor="middle">1.1x</text>
+<rect x="526.8" y="102.7" width="81.5" height="245.3" fill="#e15759" rx="2"/>
+<text x="567.5" y="98.7" font-size="9.5" fill="#333" text-anchor="middle">1.8x</text>
+<rect x="610.3" y="151.9" width="81.5" height="196.1" fill="#ff9d9a" rx="2"/>
+<text x="651.0" y="147.9" font-size="9.5" fill="#333" text-anchor="middle">1.4x</text>
+<rect x="693.8" y="193.9" width="81.5" height="154.1" fill="#76b7b2" rx="2"/>
+<text x="734.6" y="189.9" font-size="9.5" fill="#333" text-anchor="middle">1.1x</text>
+<rect x="78" y="398" width="12" height="12" fill="#4e79a7" rx="2"/>
+<text x="94" y="408" font-size="11.5" fill="#333">c-kcp-base(nc=1)</text>
+<rect x="224" y="398" width="12" height="12" fill="#a0cbe8" rx="2"/>
+<text x="240" y="408" font-size="11.5" fill="#333">c-kcp-base(nc=0)</text>
+<rect x="370" y="398" width="12" height="12" fill="#f28e2b" rx="2"/>
+<text x="386" y="408" font-size="11.5" fill="#333">go-kcp-raw(nc=1)</text>
+<rect x="516" y="398" width="12" height="12" fill="#ffbe7d" rx="2"/>
+<text x="532" y="408" font-size="11.5" fill="#333">go-kcp-raw(nc=0)</text>
+<rect x="662" y="398" width="12" height="12" fill="#e15759" rx="2"/>
+<text x="678" y="408" font-size="11.5" fill="#333">go-kcp-fec(nc=1)</text>
+<rect x="78" y="416" width="12" height="12" fill="#ff9d9a" rx="2"/>
+<text x="94" y="426" font-size="11.5" fill="#333">go-kcp-fec(nc=0)</text>
+<rect x="224" y="416" width="12" height="12" fill="#76b7b2" rx="2"/>
+<text x="240" y="426" font-size="11.5" fill="#333">tcp-cubic</text>
+</svg>
