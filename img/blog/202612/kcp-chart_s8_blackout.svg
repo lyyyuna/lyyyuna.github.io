@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff;">
+<rect width="920" height="440" fill="#ffffff"/>
+<text x="78" y="28" font-size="18" font-weight="700" fill="#1a1a1a">S8: Blackout Recovery Overhead After 2s &amp; 5s 100% Outage (RTT 60ms)</text>
+<text x="78" y="48" font-size="12" fill="#666666">Lower is better (ms after link restored until first delivery). Shows Exponential vs Linear RTO backoff.</text>
+<line x1="78" y1="348.0" x2="890" y2="348.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="352.0" font-size="11" fill="#555" text-anchor="end">0</text>
+<line x1="78" y1="292.0" x2="890" y2="292.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="296.0" font-size="11" fill="#555" text-anchor="end">1000</text>
+<line x1="78" y1="236.0" x2="890" y2="236.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="240.0" font-size="11" fill="#555" text-anchor="end">2000</text>
+<line x1="78" y1="180.0" x2="890" y2="180.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="184.0" font-size="11" fill="#555" text-anchor="end">3000</text>
+<line x1="78" y1="124.0" x2="890" y2="124.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="128.0" font-size="11" fill="#555" text-anchor="end">4000</text>
+<line x1="78" y1="68.0" x2="890" y2="68.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="72.0" font-size="11" fill="#555" text-anchor="end">5000</text>
+<line x1="78" y1="68" x2="78" y2="348" stroke="#999" stroke-width="1.2"/>
+<line x1="78" y1="348" x2="890" y2="348" stroke="#999" stroke-width="1.2"/>
+<text x="20" y="208.0" font-size="12" fill="#444" text-anchor="middle" transform="rotate(-90 20 208.0)">Recovery Time (ms)</text>
+<text x="136.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">C-base(n0)</text>
+<rect x="95.2" y="333.0" width="39.8" height="15.0" fill="#4e79a7" rx="2"/>
+<text x="115.1" y="329.0" font-size="9.5" fill="#333" text-anchor="middle">268</text>
+<rect x="137.0" y="277.4" width="39.8" height="70.6" fill="#e15759" rx="2"/>
+<text x="156.9" y="273.4" font-size="9.5" fill="#333" text-anchor="middle">1261</text>
+<text x="252.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">C-base(n1)</text>
+<rect x="211.2" y="329.6" width="39.8" height="18.4" fill="#4e79a7" rx="2"/>
+<text x="231.1" y="325.6" font-size="9.5" fill="#333" text-anchor="middle">328</text>
+<rect x="253.0" y="322.5" width="39.8" height="25.5" fill="#e15759" rx="2"/>
+<text x="272.9" y="318.5" font-size="9.5" fill="#333" text-anchor="middle">456</text>
+<text x="368.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">C-clk(n1)</text>
+<rect x="327.2" y="336.1" width="39.8" height="11.9" fill="#4e79a7" rx="2"/>
+<text x="347.1" y="332.1" font-size="9.5" fill="#333" text-anchor="middle">212</text>
+<rect x="369.0" y="336.4" width="39.8" height="11.6" fill="#e15759" rx="2"/>
+<text x="388.9" y="332.4" font-size="9.5" fill="#333" text-anchor="middle">208</text>
+<text x="484.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">Go-raw(n0)</text>
+<rect x="443.2" y="344.9" width="39.8" height="3.1" fill="#4e79a7" rx="2"/>
+<text x="463.1" y="340.9" font-size="9.5" fill="#333" text-anchor="middle">54.9</text>
+<rect x="485.0" y="339.8" width="39.8" height="8.2" fill="#e15759" rx="2"/>
+<text x="504.9" y="335.8" font-size="9.5" fill="#333" text-anchor="middle">147</text>
+<text x="600.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">Go-raw(n1)</text>
+<rect x="559.2" y="339.9" width="39.8" height="8.1" fill="#4e79a7" rx="2"/>
+<text x="579.1" y="335.9" font-size="9.5" fill="#333" text-anchor="middle">145</text>
+<rect x="601.0" y="339.2" width="39.8" height="8.8" fill="#e15759" rx="2"/>
+<text x="620.9" y="335.2" font-size="9.5" fill="#333" text-anchor="middle">157</text>
+<text x="716.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">Go-fec(n1)</text>
+<rect x="675.2" y="339.8" width="39.8" height="8.2" fill="#4e79a7" rx="2"/>
+<text x="695.1" y="335.8" font-size="9.5" fill="#333" text-anchor="middle">146</text>
+<rect x="717.0" y="339.1" width="39.8" height="8.9" fill="#e15759" rx="2"/>
+<text x="736.9" y="335.1" font-size="9.5" fill="#333" text-anchor="middle">160</text>
+<text x="832.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">TCP-CUBIC</text>
+<rect x="791.2" y="339.0" width="39.8" height="9.0" fill="#4e79a7" rx="2"/>
+<text x="811.1" y="335.0" font-size="9.5" fill="#333" text-anchor="middle">160</text>
+<rect x="833.0" y="109.9" width="39.8" height="238.1" fill="#e15759" rx="2"/>
+<text x="852.9" y="105.9" font-size="9.5" fill="#333" text-anchor="middle">4251</text>
+<rect x="78" y="398" width="12" height="12" fill="#4e79a7" rx="2"/>
+<text x="94" y="408" font-size="11.5" fill="#333">2s Blackout</text>
+<rect x="193" y="398" width="12" height="12" fill="#e15759" rx="2"/>
+<text x="209" y="408" font-size="11.5" fill="#333">5s Blackout</text>
+</svg>

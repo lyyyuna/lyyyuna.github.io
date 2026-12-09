@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff;">
+<rect width="920" height="440" fill="#ffffff"/>
+<text x="78" y="28" font-size="18" font-weight="700" fill="#1a1a1a">S9: High-Concurrency Scalability — P99 Latency (100 &amp; 500 Conns)</text>
+<text x="78" y="48" font-size="12" fill="#666666">Lower is better (ms). Under 5% loss at 500c, TCP-CUBIC failed to establish/complete (0 QPS).</text>
+<line x1="78" y1="348.0" x2="890" y2="348.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="352.0" font-size="11" fill="#555" text-anchor="end">0</text>
+<line x1="78" y1="292.0" x2="890" y2="292.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="296.0" font-size="11" fill="#555" text-anchor="end">60</text>
+<line x1="78" y1="236.0" x2="890" y2="236.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="240.0" font-size="11" fill="#555" text-anchor="end">120</text>
+<line x1="78" y1="180.0" x2="890" y2="180.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="184.0" font-size="11" fill="#555" text-anchor="end">180</text>
+<line x1="78" y1="124.0" x2="890" y2="124.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="128.0" font-size="11" fill="#555" text-anchor="end">240</text>
+<line x1="78" y1="68.0" x2="890" y2="68.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="72.0" font-size="11" fill="#555" text-anchor="end">300</text>
+<line x1="78" y1="68" x2="78" y2="348" stroke="#999" stroke-width="1.2"/>
+<line x1="78" y1="348" x2="890" y2="348" stroke="#999" stroke-width="1.2"/>
+<text x="20" y="208.0" font-size="12" fill="#444" text-anchor="middle" transform="rotate(-90 20 208.0)">P99 Latency (ms)</text>
+<text x="179.5" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">Clean 100c</text>
+<rect x="107.4" y="328.5" width="34.5" height="19.5" fill="#4e79a7" rx="2"/>
+<text x="124.7" y="324.5" font-size="9.5" fill="#333" text-anchor="middle">20.8</text>
+<rect x="144.0" y="347.5" width="34.5" height="1.0" fill="#59a14f" rx="2"/>
+<text x="161.2" y="343.5" font-size="9.5" fill="#333" text-anchor="middle">0.5</text>
+<rect x="180.5" y="343.9" width="34.5" height="4.1" fill="#f28e2b" rx="2"/>
+<text x="197.8" y="339.9" font-size="9.5" fill="#333" text-anchor="middle">4.4</text>
+<rect x="217.0" y="341.1" width="34.5" height="6.9" fill="#e15759" rx="2"/>
+<text x="234.3" y="337.1" font-size="9.5" fill="#333" text-anchor="middle">7.4</text>
+<text x="382.5" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">Clean 500c</text>
+<rect x="310.4" y="328.7" width="34.5" height="19.3" fill="#4e79a7" rx="2"/>
+<text x="327.7" y="324.7" font-size="9.5" fill="#333" text-anchor="middle">20.7</text>
+<rect x="347.0" y="346.2" width="34.5" height="1.8" fill="#59a14f" rx="2"/>
+<text x="364.2" y="342.2" font-size="9.5" fill="#333" text-anchor="middle">2.0</text>
+<rect x="383.5" y="267.0" width="34.5" height="81.0" fill="#f28e2b" rx="2"/>
+<text x="400.8" y="263.0" font-size="9.5" fill="#333" text-anchor="middle">86.8</text>
+<rect x="420.0" y="250.4" width="34.5" height="97.6" fill="#e15759" rx="2"/>
+<text x="437.3" y="246.4" font-size="9.5" fill="#333" text-anchor="middle">105</text>
+<text x="585.5" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">5% Loss 100c</text>
+<rect x="513.4" y="121.3" width="34.5" height="226.7" fill="#4e79a7" rx="2"/>
+<text x="530.7" y="117.3" font-size="9.5" fill="#333" text-anchor="middle">243</text>
+<rect x="550.0" y="142.5" width="34.5" height="205.5" fill="#59a14f" rx="2"/>
+<text x="567.2" y="138.5" font-size="9.5" fill="#333" text-anchor="middle">220</text>
+<rect x="586.5" y="179.3" width="34.5" height="168.7" fill="#f28e2b" rx="2"/>
+<text x="603.8" y="175.3" font-size="9.5" fill="#333" text-anchor="middle">181</text>
+<rect x="623.0" y="177.9" width="34.5" height="170.1" fill="#e15759" rx="2"/>
+<text x="640.3" y="173.9" font-size="9.5" fill="#333" text-anchor="middle">182</text>
+<text x="788.5" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">5% Loss 500c</text>
+<rect x="716.4" y="117.5" width="34.5" height="230.5" fill="#4e79a7" rx="2"/>
+<text x="733.7" y="113.5" font-size="9.5" fill="#333" text-anchor="middle">247</text>
+<rect x="753.0" y="143.2" width="34.5" height="204.8" fill="#59a14f" rx="2"/>
+<text x="770.2" y="139.2" font-size="9.5" fill="#333" text-anchor="middle">219</text>
+<rect x="789.5" y="139.5" width="34.5" height="208.5" fill="#f28e2b" rx="2"/>
+<text x="806.8" y="135.5" font-size="9.5" fill="#333" text-anchor="middle">223</text>
+<rect x="826.0" y="150.1" width="34.5" height="197.9" fill="#e15759" rx="2"/>
+<text x="843.3" y="146.1" font-size="9.5" fill="#333" text-anchor="middle">212</text>
+<rect x="78" y="398" width="12" height="12" fill="#4e79a7" rx="2"/>
+<text x="94" y="408" font-size="11.5" fill="#333">c-kcp-base</text>
+<rect x="193" y="398" width="12" height="12" fill="#59a14f" rx="2"/>
+<text x="209" y="408" font-size="11.5" fill="#333">c-kcp-clocked</text>
+<rect x="318" y="398" width="12" height="12" fill="#f28e2b" rx="2"/>
+<text x="334" y="408" font-size="11.5" fill="#333">go-kcp-raw</text>
+<rect x="433" y="398" width="12" height="12" fill="#e15759" rx="2"/>
+<text x="449" y="408" font-size="11.5" fill="#333">go-kcp-fec10_3</text>
+</svg>

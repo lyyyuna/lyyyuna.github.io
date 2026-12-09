@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; background:#ffffff;">
+<rect width="920" height="440" fill="#ffffff"/>
+<text x="78" y="28" font-size="18" font-weight="700" fill="#1a1a1a">10Mbps Bottleneck Congestion: Goodput (RTT 60ms, 64KB Queue)</text>
+<text x="78" y="48" font-size="12" fill="#666666">0% artificial loss — all drops are real router queue overflows. Compare nc=1 vs nc=0 vs FEC.</text>
+<line x1="78" y1="348.0" x2="890" y2="348.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="352.0" font-size="11" fill="#555" text-anchor="end">0</text>
+<line x1="78" y1="292.0" x2="890" y2="292.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="296.0" font-size="11" fill="#555" text-anchor="end">2</text>
+<line x1="78" y1="236.0" x2="890" y2="236.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="240.0" font-size="11" fill="#555" text-anchor="end">4</text>
+<line x1="78" y1="180.0" x2="890" y2="180.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="184.0" font-size="11" fill="#555" text-anchor="end">6</text>
+<line x1="78" y1="124.0" x2="890" y2="124.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="128.0" font-size="11" fill="#555" text-anchor="end">8</text>
+<line x1="78" y1="68.0" x2="890" y2="68.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="72.0" font-size="11" fill="#555" text-anchor="end">11</text>
+<line x1="78" y1="68" x2="78" y2="348" stroke="#999" stroke-width="1.2"/>
+<line x1="78" y1="348" x2="890" y2="348" stroke="#999" stroke-width="1.2"/>
+<text x="20" y="208.0" font-size="12" fill="#444" text-anchor="middle" transform="rotate(-90 20 208.0)">Goodput (Mbps)</text>
+<text x="484.0" y="368" font-size="12" font-weight="600" fill="#333" text-anchor="middle">Goodput (Mbps)</text>
+<rect x="192.7" y="179.8" width="81.5" height="168.2" fill="#4e79a7" rx="2"/>
+<text x="233.4" y="175.8" font-size="9.5" fill="#333" text-anchor="middle">6.4</text>
+<rect x="276.2" y="333.3" width="81.5" height="14.7" fill="#a0cbe8" rx="2"/>
+<text x="317.0" y="329.3" font-size="9.5" fill="#333" text-anchor="middle">0.6</text>
+<rect x="359.7" y="131.2" width="81.5" height="216.8" fill="#f28e2b" rx="2"/>
+<text x="400.5" y="127.2" font-size="9.5" fill="#333" text-anchor="middle">8.2</text>
+<rect x="443.2" y="288.0" width="81.5" height="60.0" fill="#ffbe7d" rx="2"/>
+<text x="484.0" y="284.0" font-size="9.5" fill="#333" text-anchor="middle">2.3</text>
+<rect x="526.8" y="190.8" width="81.5" height="157.2" fill="#e15759" rx="2"/>
+<text x="567.5" y="186.8" font-size="9.5" fill="#333" text-anchor="middle">6.0</text>
+<rect x="610.3" y="280.5" width="81.5" height="67.5" fill="#ff9d9a" rx="2"/>
+<text x="651.0" y="276.5" font-size="9.5" fill="#333" text-anchor="middle">2.6</text>
+<rect x="693.8" y="104.5" width="81.5" height="243.5" fill="#76b7b2" rx="2"/>
+<text x="734.6" y="100.5" font-size="9.5" fill="#333" text-anchor="middle">9.2</text>
+<rect x="78" y="398" width="12" height="12" fill="#4e79a7" rx="2"/>
+<text x="94" y="408" font-size="11.5" fill="#333">c-kcp-base(nc=1)</text>
+<rect x="224" y="398" width="12" height="12" fill="#a0cbe8" rx="2"/>
+<text x="240" y="408" font-size="11.5" fill="#333">c-kcp-base(nc=0)</text>
+<rect x="370" y="398" width="12" height="12" fill="#f28e2b" rx="2"/>
+<text x="386" y="408" font-size="11.5" fill="#333">go-kcp-raw(nc=1)</text>
+<rect x="516" y="398" width="12" height="12" fill="#ffbe7d" rx="2"/>
+<text x="532" y="408" font-size="11.5" fill="#333">go-kcp-raw(nc=0)</text>
+<rect x="662" y="398" width="12" height="12" fill="#e15759" rx="2"/>
+<text x="678" y="408" font-size="11.5" fill="#333">go-kcp-fec(nc=1)</text>
+<rect x="78" y="416" width="12" height="12" fill="#ff9d9a" rx="2"/>
+<text x="94" y="426" font-size="11.5" fill="#333">go-kcp-fec(nc=0)</text>
+<rect x="224" y="416" width="12" height="12" fill="#76b7b2" rx="2"/>
+<text x="240" y="426" font-size="11.5" fill="#333">tcp-cubic</text>
+</svg>

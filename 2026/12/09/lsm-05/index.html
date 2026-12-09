@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>lyyyuna 的小花园: 手写 LSM 存储引擎（五）：读路径与 MVCC</title>
+    
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  table {
+      border-collapse: collapse;
+      width: 100%;
+  }
+  th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+  }
+  th {
+      background-color: #f2f2f2;
+  }
+  
+  .icp {
+    margin: 10px 0;
+    width: 100%;
+    height: 36px;
+    white-space: pre;
+    text-align: center;
+    color: gray;
+    z-index: 1000;
+  }
+  body {
+    padding: 0;
+    margin: 0;
+    font-size: 112.5%;
+    font-family: serif;
+  }
+  @media print {
+    img {page-break-inside: avoid;}
+    div.nosplit {page-break-inside: avoid;}
+  }
+  img {
+    width: 100%;
+  }
+  img.center {
+    display: block;
+    margin: 0 auto;
+  }
+  img.resizable {
+    max-width: 100%;
+    height: auto;
+  }
+  p code, li code {
+    font-size: 14px;
+    word-wrap: break-word;
+    padding: 2px 4px;
+    border-radius: 4px;
+    margin: 0 2px;
+    color: #1e6bb8;
+    background-color: rgba(27,31,35,.05);
+    font-family: Operator Mono, Consolas, Monaco, Menlo, monospace;
+    word-break: break-all;
+  }
+  strong {
+    font-weight: bold;
+    color: darkred;
+  }
+  .pad {
+    padding-top: 1em;
+    padding-bottom: 1em;
+  }
+  a.anchor, a.back, a.footnote {
+    color: black !important;
+    text-decoration: none !important;
+  }
+  a.back {
+    font-size: 50%;
+  }
+  @media print {
+    a.back {display: none;}
+  }
+  .header {
+    height: 1.25em;
+    background-color: #dff;
+    margin: 0;
+    padding: 0.1em 0.1em 0.2em;
+    border-top: 1px solid black;
+    border-bottom: 1px solid #8ff;
+  }
+  .header h3 {
+    margin: 0;
+    padding: 0 2em;
+    display: inline-block;
+    padding-right: 2em;
+    font-style: italic;
+    font-size: 90%;
+  }
+  .rss {
+    float: right;
+    padding-top: 0.2em;
+    padding-right: 2em;
+    display: none;
+  }
+  .toc {
+    margin-top: 2em;
+  }
+  .toc-title {
+    font-family: cursive, serif;
+    font-style: italic;
+    font-size: 300%;
+    line-height: 83%;
+  }
+  .toc-subtitle {
+    display: block;
+    margin-bottom: 1em;
+    font-size: 83%;
+  }
+  @media only screen and (max-width: 550px) { .toc-subtitle { display: none; } }
+  .header h3 a {
+    color: black;
+  }
+  .header h4 {
+    margin: 0;
+    padding: 0;
+    display: inline-block;
+    font-weight: normal;
+    font-size: 83%;
+  }
+  @media only screen and (max-width: 550px) { .header h4 { display: none; } }
+  .main {
+    padding: 0 2em;
+  }
+  @media only screen and (max-width: 479px) { .article { font-size: 120%; } }
+  .article h1 {
+    text-align: center;
+    font-size: 200%;
+  }
+  .copyright {
+    font-size: 83%;
+  }
+  .subtitle {
+      font-size: 65%;
+  }
+  .normal {
+    text-align: center;
+    font-size: medium;
+    font-weight: normal;
+  }
+  .when {
+    text-align: center;
+    font-size: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  .when p {
+    margin: 0;
+    padding: 0;
+  }
+  .article h2 {
+    font-size: 125%;
+    padding-top: 0.25em;
+  }
+  .article h3 {
+    font-size: 100%;
+  }
+  .footer {
+    margin-top: 10px;
+    font-size: 83%;
+    font-family: sans-serif;
+  }
+  .comments {
+    margin-top: 2em;
+    background-color: #ffe;
+    border-top: 1px solid #aa4;
+    border-left: 1px solid #aa4;
+    border-right: 1px solid #aa4;
+  }
+  .comments-header {
+    padding: 0 5px 0 5px;
+  }
+  .comments-header p {
+    padding: 0;
+    margin: 3px 0 0 0;
+  }
+  .comments-body {
+    padding: 5px 5px 5px 5px;
+  }
+  #plus-comments {
+    border-bottom: 1px dotted #ccc;
+  }
+  .plus-comment {
+    width: 100%;
+    font-size: 14px;
+    border-top: 1px dotted #ccc;
+  }
+  .me {
+    background-color: #eec;
+  }
+  .plus-comment ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: 100%;
+    display: inline-block;
+  }
+  .comment-when {
+    color:#999;
+    width:auto;
+    padding:0 5px;
+  }
+  .old {
+    font-size: 83%;
+  }
+  .plus-comment ul li {
+    display: inline-block;
+    vertical-align: top;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding: 0;
+  }
+  .plus-icon {
+    width: 45px;
+  }
+  .plus-img {
+    float: left;
+    margin: 4px 4px 4px 4px;
+    width: 32px;
+    height: 32px;
+  }
+  .plus-comment p {
+    margin: 0;
+    padding: 0;
+  }
+  .plus-clear {
+    clear: left;
+  }
+  .toc-when {
+    font-size: 83%;
+    color: #999;
+  }
+  .toc {
+    list-style: none;
+  }
+  .toc li {
+    margin-bottom: 0.5em;
+  }
+  .toc-head {
+    margin-bottom: 1em !important;
+    font-size: 117%;
+  }
+  .toc-summary {
+    margin-left: 2em;
+  }
+  .post-summary {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    margin: 0.5em 0 1.5em;
+  }
+  .favorite {
+    font-weight: bold;
+  }
+  .article p, .article ol {
+    line-height: 144%;
+  }
+  sup, sub {
+    vertical-align: baseline;
+    position: relative;
+    font-size: 83%;
+  }
+  sup {
+    bottom: 1ex;
+  }
+  sub {
+    top: 0.8ex;
+  }
+
+  .main {
+    position: relative;
+    margin: 0 auto;
+    padding: 0;
+    width: 900px;
+  }
+  @media only screen and (min-width: 768px) and (max-width: 959px) { .main { width: 708px; } }
+  @media only screen and (min-width: 640px) and (max-width: 767px) { .main { width: 580px; } }
+  @media only screen and (min-width: 480px) and (max-width: 639px) { .main { width: 420px; } }
+  @media only screen and (max-width: 479px) { .main { width: 90%; } }
+
+  .pager {display: flex;margin-bottom: 20px}
+  .pager:last-of-type {margin-top: 50px;}
+
+  .pager span, .pager   a {flex: 50%;line-height:50px;}
+  .pager a {color: var(--pager-fg); padding: 0 10px; border-radius: 4px; border: 1px solid #ccc; text-decoration: none; }
+  .pager a:hover{background: var(--pager-hover); border-color: #bbb;}
+  .pager .prev {margin-right: 10px;}
+  .pager a.prev:not(:empty):before{content: '« '}
+  .pager a.next:not(:empty):after{content: ' »'}
+  .pager .next {text-align: right;margin-left: 10px}
+
+</style>
+<link rel="stylesheet" href="/libs/highlight/styles/a11y-dark.min.css">
+<script src="/libs/highlight/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</head>
+<body>
+    
+<div class="header">
+  <h3><a href="/">lyyyuna 的小花园</a></h3>
+  <h4>动静中之动,
+    by <a href="https://www.lyyyuna.com/about/" rel="author">lyyyuna</a> </h4>
+  <a class="rss" href="https://www.lyyyuna.com/feed.atom">RSS</a>
+</div>
+
+<div class="main">
+  <div class="article">
+    <h1>手写 LSM 存储引擎（五）：读路径与 MVCC
+    
+    <div class="subtitle">(<i><a href="/series/手写 LSM 存储引擎/">手写 LSM 存储引擎</a>, Part 5</i>)</div>
+    </h1>
+    <div class="normal">
+      <div class="when">
+
+          发表于 2026-12
+
+      </div>
+    </div>
+    
+    <h2>前言</h2>
+<p>上一篇讲了写路径。LSM 靠顺序追加把写入做快了，但账迟早是要还的：同一个 key 的多个版本会散落在 Memtable、Immutable Memtable，以及磁盘上各层 SSTable 里。读路径要干的活，就是把这些分散的数据重新拼起来，按规则找出当前该返回的那一条。</p>
+<p>这篇从最简单的点查讲起，再看范围扫描怎么用迭代器做多路归并，最后聊一致性读、MVCC 和 Watermark。写完你会发现，LSM 这种“只追加、不原地修改”的底层结构，和 MVCC 天然很合拍。</p>
+<h2>点查路径</h2>
+<p>先看最基础的 <code>Get(key)</code> 流程：</p>
+<pre><code>1. 查 mutable Memtable
+   └→ 命中则返回（如果是墓碑，返回 NotFound）
+2. 查每个 Immutable Memtable（从新到旧）
+   └→ 命中则返回
+3. 查 L0 的每个 SSTable（从新到旧）
+   └→ 先过 Bloom filter
+   └→ 二分 meta + 二分 block，命中就返回
+4. 依次查 L1、L2 ... 每一层
+   └→ 每层内部 key 不重叠，直接二分定位到单个 SSTable
+   └→ Bloom filter + 二分查找
+5. 全都没找到，返回 NotFound
+</code></pre>
+<p>整个查询严格遵循“从新到旧”的顺序，只要在靠前的层级命中，就说明拿到了最新版本，直接返回，不用再往下翻。LSM 里数据的先后关系就是靠层级顺序来表达的：Memtable &gt; Immutable Memtable &gt; L0 &gt; L1 &gt; L2...</p>
+<h3>L0 和 L1+ 的差别</h3>
+<p>查磁盘的时候，L0 和后面的层级走的是两套逻辑：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">层级</th>
+<th style="text-align:left">内部 key 分布</th>
+<th style="text-align:left">查询方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">L0</td>
+<td style="text-align:left">不同 SSTable 之间 key 可能重叠</td>
+<td style="text-align:left">从新到旧逐个查（先过 Bloom filter）</td>
+</tr>
+<tr>
+<td style="text-align:left">L1 及以下</td>
+<td style="text-align:left">同层内 SSTable 的 key 互不重叠</td>
+<td style="text-align:left">先按首末 key 二分定位到唯一 SSTable，再查内部</td>
+</tr>
+</tbody>
+</table>
+<p>之所以有这个差别，是因为 L0 是直接由 Memtable flush 下来的，每个 Memtable 都覆盖整个 key 空间，落盘后的 SSTable 自然会互相重叠。等到 compaction 把 L0 合并到 L1 时，引擎会做一次多路归并，丢掉旧版本，再按固定大小重新切分成 key 区间互不重叠的 SSTable。</p>
+<p>虽然查 L0 需要逐个遍历，但 L0 的文件数量是有上限的。一旦达到阈值（<code>NumL0Trigger</code>，默认 4），就会触发 compaction 合入 L1。所以正常情况下，L0 这一步最多也就查 4 个文件。</p>
+<h3>Bloom filter 的作用</h3>
+<p>在多层结构下，一次 <code>Get</code> 经常要问十几个甚至二十个 SSTable：“你里面有没有这个 key？”，而绝大多数的回答都是“没有”。</p>
+<p>如果每次都老老实实去读 meta 和 data block，读放大很快就会失控。前面讲 SSTable 时测过，Bloom filter 单次 <code>MayContain</code> 只要 17 纳秒，而且零内存分配，可以在极低成本下直接挡掉绝大部分不存在的查询，让多层结构在读性能上不至于太难看。</p>
+<h2>迭代器：把数据源统一起来</h2>
+<p>点查靠“从新到旧，撞见第一个就返回”就能搞定，但范围扫描不行。给一个 <code>[lower, upper)</code> 区间，我们需要按 key 的顺序吐出区间内所有有效数据，并且每个 key 都得是最新版本。</p>
+<p>常见的做法是把所有数据源（Memtable、Immutable Memtable、各个 SSTable）都包装成统一的迭代器，再用一个多路归并迭代器把它们串起来。</p>
+<p>接口定义很简单：</p>
+<pre><code class="language-go">type StorageIterator interface {
+    Key() []byte
+    Value() []byte
+    Next() error
+    IsValid() bool
+}
+</code></pre>
+<p>这是典型的 pull 式迭代器，由调用方驱动，每调一次 <code>Next()</code> 往前挪一步。</p>
+<h2>多路归并：MergeIterator</h2>
+<p>给定 N 个各自有序的迭代器，要把它们合并成一个全局有序的流，标准做法是维护一个最小堆：</p>
+<pre><code>把所有有效的迭代器放进最小堆
+每次弹出堆顶（当前 key 最小的那个迭代器）
+消费完之后让它往前走一步，如果仍然有效就重新入堆
+</code></pre>
+<p>比普通多路归并多出来的一步，是同 key 去重。假设现在有两个迭代器同时停在 <code>&quot;dog&quot;</code> 上：</p>
+<ul>
+<li>迭代器 0（较新）：<code>&quot;dog&quot; -&gt; &quot;puppy&quot;</code></li>
+<li>迭代器 1（较老）：<code>&quot;dog&quot; -&gt; &quot;wolf&quot;</code></li>
+</ul>
+<p>按照 LSM 的约定，索引小的优先级更高（0 代表最新数据），所以堆排序的比较规则是“先比 key，key 相同时比索引”。取出堆顶后，还要把堆里其他停在同一个 key 上的迭代器都往前推进一格，丢掉旧版本：</p>
+<pre><code class="language-go">func (mi *MergeIterator) advance() {
+    top := heap.Pop(&amp;mi.iters).(heapItem)
+    mi.current = top.iter
+    mi.curIdx = top.idx
+
+    // 跳过其他迭代器里的同一个 key
+    currentKey := top.iter.Key()
+    for len(mi.iters) &gt; 0 &amp;&amp; bytes.Equal(mi.iters[0].iter.Key(), currentKey) {
+        dup := heap.Pop(&amp;mi.iters).(heapItem)
+        dup.iter.Next()
+        if dup.iter.IsValid() {
+            heap.Push(&amp;mi.iters, dup)
+        }
+    }
+}
+</code></pre>
+<p>这里我踩过一个坑。调用 <code>Next()</code> 把当前迭代器重新入堆时，必须带回它原本的 <code>curIdx</code>，不能顺手写成 <code>0</code>。早期写这版代码的时候我手滑写了 <code>heap.Push(&amp;mi.iters, heapItem{idx: 0, iter: mi.current})</code>，结果一个老 SSTable 里的迭代器一旦重新入堆，优先级瞬间变成最高，把后面较新的版本全盖掉了，查出来的数据错得莫名其妙，排查了好一阵才看到这行 -_-</p>
+<h2>读路径的迭代器栈</h2>
+<p>把整个范围扫描的迭代器叠起来，结构大概是这样：</p>
+<pre><code>                ┌─────────────────────────────┐
+                │     LsmIterator             │   ← 跳过墓碑，应用 end bound
+                │  (最外层包装)                │
+                └──────────┬──────────────────┘
+                           │
+                ┌──────────▼──────────────────┐
+                │     MergeIterator           │   ← 多路归并 + 去重
+                └──────────┬──────────────────┘
+                           │
+    ┌──────────────┬───────┴───┬──────────────┬─────────┐
+    │              │           │              │         │
+    ▼              ▼           ▼              ▼         ▼
+┌────────┐  ┌────────────┐  ┌────────┐  ┌────────┐  ┌────────┐
+│Memtable│  │Immutable 0 │  │L0 SST 3│  │L1 SST A│  │L2 SST X│
+│  Iter  │  │   Iter     │  │  Iter  │  │  Iter  │  │  Iter  │
+└────────┘  └────────────┘  └────────┘  └────────┘  └────────┘
+   idx=0      idx=1           idx=2       idx=3       idx=4
+</code></pre>
+<p>底层各路迭代器按从新到旧分配索引，交给 <code>MergeIterator</code> 做归并和去重。最外层再套一个 <code>LsmIterator</code>，只负责两件事：</p>
+<ol>
+<li>跳过 value 为空的墓碑记录，避免把已删除的 key 暴露给调用方</li>
+<li>检查 <code>end</code> 边界，遇到 <code>key &gt;= end</code> 就结束迭代</li>
+</ol>
+<pre><code class="language-go">func (li *LsmIterator) skipDeleted() {
+    li.valid = false
+    for li.inner.IsValid() {
+        if li.end != nil &amp;&amp; bytes.Compare(li.inner.Key(), li.end) &gt;= 0 {
+            return // 超出范围
+        }
+        if len(li.inner.Value()) == 0 {
+            li.inner.Next() // 墓碑，跳过
+            continue
+        }
+        li.valid = true
+        return
+    }
+}
+</code></pre>
+<p>这样拆分之后，每一层的职责都很干净。<code>MergeIterator</code> 不用管墓碑是怎么定义的，<code>LsmIterator</code> 也不用操心底层到底有几个 SSTable 在归并，写起来和排查问题都省心不少。</p>
+<h2>一致性读</h2>
+<p>再看一个并发场景：用户 A 正在做一次耗时 10 秒的范围扫描，期间用户 B 一直在往里写新数据。A 扫描出来的结果应该是什么样的？</p>
+<p>常见的读语义有三种：</p>
+<ol>
+<li>快照隔离（Snapshot Isolation）：看到 scan 开始那一刻之前的所有数据</li>
+<li>读已提交（Read Committed）：能看到 scan 过程中其他已提交的写入</li>
+<li>脏读（Read Uncommitted）：边扫边写，中间状态都可能看到</li>
+</ol>
+<p>大多数数据库会选 1 或 2。在 LSM 里，要拿到单次读的一致视图其实成本很低，因为落盘后的 SSTable 和冻结后的 Immutable Memtable 本身都是不可变的。</p>
+<p>配合第二篇讲过的 Copy-on-Write 状态替换，每次查询开始前先拿一份状态快照：</p>
+<pre><code class="language-go">func (l *LsmStorage) Get(key []byte) ([]byte, error) {
+    snap := l.getSnapshot() // 复制 immMemtables、l0、levels 等引用
+    // 后续查询只读 snap，不再碰 l.inner
+}
+</code></pre>
+<p>就算查询跑到一半，后台触发了 flush 或 compaction 改掉了 <code>l.inner</code>，<code>snap</code> 手里握着的还是旧的那批不可变对象引用，不会被中途换掉。</p>
+<p>唯一还在变化的是当前的 mutable Memtable。它内部有锁保护，单次读写的原子性没问题；但只要查询跨了多个请求，或者扫描时间一长，光靠状态快照就兜不住了：总不能为了一个慢查询把整个引擎的写入卡住，也没法拦住后台的 flush 和 compaction。</p>
+<h2>MVCC：给 key 加上时间戳</h2>
+<p>不管是上面说的 10 秒范围扫描，还是跨多次请求的事务，本质上都需要同一个保证：在整个读过程里，看到的数据都固定在开始那一刻，不受期间并发写入的影响。</p>
+<p>要做到这一点，数据本身就得带上版本信息，也就是 MVCC（Multi-Version Concurrency Control）。思路很直接，每次写入不再只存 <code>key -&gt; value</code>，而是存 <code>(key, ts) -&gt; value</code>，其中 <code>ts</code> 是单调递增的时间戳：</p>
+<pre><code>普通 LSM 存储：
+  &quot;dog&quot; → &quot;puppy&quot;
+
+MVCC LSM 存储：
+  (&quot;dog&quot;, ts=100) → &quot;puppy&quot;
+  (&quot;dog&quot;, ts=50)  → &quot;wolf&quot;
+  (&quot;dog&quot;, ts=10)  → &quot;original&quot;
+</code></pre>
+<p>读的时候带一个 <code>readTs</code>，语义变成：找 <code>userKey == &quot;dog&quot;</code> 且 <code>ts &lt;= readTs</code> 的记录里，版本号最大的那一条。这样一来，前面那个并发写入的问题就解决了：就算扫描期间用户 B 不断往 mutable Memtable 里写新数据，新数据的 <code>ts</code> 一定大于 A 的 <code>readTs</code>，A 在读取时会自动忽略它们，不用为了慢查询把写入卡住。</p>
+<h3>编码：复用字节序比较</h3>
+<p>接下来的问题是，<code>(userKey, ts)</code> 该怎么编码成字节数组，才能让跳表和 SSTable 里原本基于 <code>bytes.Compare</code> 的排序逻辑直接生效？</p>
+<p>我们希望的排序规则是：</p>
+<ol>
+<li>先按 <code>userKey</code> 升序</li>
+<li>同一个 <code>userKey</code> 下，按 <code>ts</code> 降序（新版本排在前面）</li>
+</ol>
+<p>之所以让 <code>ts</code> 降序，是因为读取时要找“第一个 <code>ts &lt;= readTs</code> 的版本”。如果按降序排好，定位到 <code>(userKey, readTs)</code> 之后往后走，碰到的第一条同 <code>userKey</code> 的记录就是目标，对迭代器非常友好。</p>
+<p>实现上用一个位运算小技巧：把 <code>ts</code> 按位取反（<code>^ts</code>），再用大端序拼在 <code>userKey</code> 后面：</p>
+<pre><code class="language-go">func KeyToBytes(key Key) []byte {
+    buf := make([]byte, len(key.UserKey)+8)
+    copy(buf, key.UserKey)
+    binary.BigEndian.PutUint64(buf[len(key.UserKey):], ^key.Ts)
+    return buf
+}
+</code></pre>
+<p><code>ts</code> 越大，<code>^ts</code> 就越小，大端序编码后的字节序也就越靠前，刚好凑出 <code>ts</code> 降序的效果：</p>
+<pre><code>userKey=&quot;dog&quot;, ts=100  →  &quot;dog&quot; + big_endian(^100)  →  字节序靠前
+userKey=&quot;dog&quot;, ts=50   →  &quot;dog&quot; + big_endian(^50)   →  字节序靠后
+</code></pre>
+<p>这么一来，底层跳表和 SSTable 的比较逻辑一行都不用改，直接继续用 <code>bytes.Compare</code> 就行。</p>
+<h3>查询与一个现存的性能坑</h3>
+<p>假设要在 MVCC Memtable 里查 <code>userKey=&quot;dog&quot;</code>、<code>readTs=60</code>：</p>
+<pre><code>1. 构造 seekKey = (&quot;dog&quot;, ts=60)
+2. 定位到 seekKey 所在位置
+   └→ 如果精确命中，直接返回；没命中，就看紧跟在它后面、userKey 仍是 &quot;dog&quot; 的条目
+3. 往后看第一条满足 ts &lt;= 60 的记录
+   └→ 找到 (&quot;dog&quot;, ts=50)，返回
+</code></pre>
+<p>逻辑很简单，但这里我当前的实现留了一个明显的性能坑：查询时偷懒写了从头开始的线性扫描（<code>Front()</code> 然后一路 <code>Next()</code> 找过去）。跑 benchmark 的时候立刻原形毕露，<code>GetWithTimestamp</code> 比普通 <code>Get</code> 慢了 43 倍（52 µs vs 1.2 µs）。后面得改成基于跳表的 <code>Find</code> 跳跃定位，这是目前 TODO 列表里排第一的优化项。</p>
+<h2>Snapshot 与事务</h2>
+<p>有了 MVCC 之后，snapshot 的概念就轻了很多，本质上就是一个时间戳：</p>
+<pre><code class="language-go">type Transaction struct {
+    readTs uint64
+    writes *MemTable // 私有写缓冲
+    engine *LsmStorage
+    // ...
+}
+
+func (l *LsmStorage) StartTransaction() *Transaction {
+    ts := nextTimestamp()
+    l.watermark.AddReader(ts) // 注册读者，防止旧版本被过早回收
+    return &amp;Transaction{readTs: ts, engine: l, ...}
+}
+</code></pre>
+<p>事务里的所有读操作都调 <code>engine.GetAt(key, txn.readTs)</code>，基准时间点固定在 <code>StartTransaction</code> 那一刻，后续并发进来的写入因为时间戳更大，对这个事务完全不可见。</p>
+<p>事务里的写入则先暂存在自己的私有缓冲区（一个小号 MVCC Memtable）里，等到 commit 时再统一分配 <code>commitTs</code> 写进引擎的 Memtable。这样就拿到了标准的快照隔离。</p>
+<h2>Watermark：谁还在读</h2>
+<p>引入多版本之后，并发写入的问题解决了，但前面提到的另一个隐患还在：后台 compaction 会清理旧版本。如果用户 A 拿着 <code>readTs=100</code> 还在做长扫描或事务还没结束，compaction 把 <code>ts &lt;= 100</code> 里对 A 可见的版本删掉了，A 后面再读就会丢数据。</p>
+<p>为此需要一个追踪活跃读者的组件，通常叫 Watermark：</p>
+<pre><code class="language-go">type Watermark struct {
+    mu        sync.Mutex
+    readers   map[uint64]int // ts -&gt; 引用计数
+    watermark uint64         // 当前最小的 readTs
+}
+</code></pre>
+<p><code>watermark</code> 维护的是当前所有活跃读者里最小的那个 <code>readTs</code>。后台 compaction 做垃圾回收时，低于这条安全线的历史冗余版本就可以放心清掉。</p>
+<p>实现上只需要注意三点：</p>
+<ul>
+<li>多个事务可能拿到相同的 <code>readTs</code>，所以用引用计数，不能直接用 set</li>
+<li>事务 commit 或 rollback 时把对应计数减一，归零后从 map 里删除</li>
+<li>每次变动后重新算一遍最小值更新 <code>watermark</code></li>
+</ul>
+<p>具体的多版本清理规则会放到下一篇讲 compaction 时再展开。</p>
+<h2>小结</h2>
+<p>回过头看，LSM 的读路径主要是围绕“多层合并”和“版本可见性”两件事展开的：</p>
+<ol>
+<li>点查按 Memtable、Immutable Memtable、L0 到 L1+ 的顺序从新到旧找，L0 内部 key 重叠需要逐个查，L1+ 每层二分定位即可。</li>
+<li>Bloom filter 用 17 ns 挡掉大多数不存在的 key，把多层查询的读放大压到了可接受的范围。</li>
+<li>范围扫描把所有数据源抽象成 <code>StorageIterator</code>，用最小堆在 <code>MergeIterator</code> 里做多路归并和同 key 去重，再由最外层的 <code>LsmIterator</code> 处理墓碑和范围边界。</li>
+<li>配合 Copy-on-Write 状态快照，单次读的视图一致性几乎没有额外开销。</li>
+<li>给 key 拼上 <code>^ts</code> 的大端编码后，不用改底层比较逻辑就能支持 MVCC，再配上 <code>Watermark</code> 追踪最小活跃 <code>readTs</code>，就为事务快照和历史版本回收打好了底子。</li>
+</ol>
+<p>下一篇我们来看 LSM 里最麻烦、也最容易写出一堆 bug 的部分：Compaction。</p>
+
+  </div>
+
+    
+    <div class="pager">
+
+      
+        <a class="prev" href="/2026/09/01/lsm-04/">
+          手写 LSM 存储引擎（四）：写路径与 WAL
+        </a>
+      
+
+      
+
+    </div>
+    
+  <div class="icp"> lyyyuna <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow">沪ICP备2025110782号-1</a></div>
+</div>
+
+
+
+
+
+<div id="stats" class="icp"></div> <!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-1G7RNXMWQX"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-1G7RNXMWQX');
+</script> <script async src="https://analytics.lyyyuna.com/v1/stats.js"></script>
+
+
+</body>
+</html>
